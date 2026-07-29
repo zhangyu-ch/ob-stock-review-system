@@ -1,0 +1,222 @@
+object_type: signal.snapshot
+version: "1.0.0"
+description: 某对象在某个完成 K 线时点和周期上的确定性技术信号快照。
+fields:
+  - key: type
+    label: 对象类型
+    data_type: enum
+    fixed_value: signal.snapshot
+    required: true
+    input: hidden
+  - key: uid
+    label: 稳定 ID
+    data_type: string
+    required: true
+    input: generated_readonly
+  - key: subject
+    label: 对象
+    data_type: obsidian_link
+    required: true
+    input: entity_picker
+  - key: as_of
+    label: 数据时点
+    data_type: datetime
+    required: true
+    input: readonly
+  - key: review_date
+    label: 每日复盘日期
+    data_type: date
+    required: true
+    input: date
+  - key: timeframe
+    label: 周期
+    data_type: enum
+    required: true
+    input: select
+    options_ref: enums.timeframe
+  - key: bar_status
+    label: K 线状态
+    data_type: enum
+    required: true
+    fixed_value: completed
+    input: readonly
+  - key: macd_histogram_value
+    label: MACD 柱值
+    data_type: number
+    required: true
+    input: readonly
+  - key: macd_histogram_sign
+    label: MACD 红绿柱
+    data_type: enum
+    required: true
+    input: readonly
+    options: [positive, negative, zero]
+  - key: macd_histogram_momentum
+    label: MACD 柱体变化
+    data_type: enum
+    required: true
+    input: readonly
+    options: [expanding, contracting, unchanged]
+  - key: macd_fast_zero_position
+    label: DIF 零轴位置
+    data_type: enum
+    required: true
+    input: readonly
+    options: [above, below, cross_up, cross_down, near_zero]
+  - key: ma10
+    label: MA10
+    data_type: number
+    required: true
+    input: readonly
+  - key: ma20
+    label: MA20
+    data_type: number
+    required: true
+    input: readonly
+  - key: ma60
+    label: MA60
+    data_type: number
+    required: true
+    input: readonly
+  - key: ma10_slope
+    label: MA10 方向
+    data_type: enum
+    required: true
+    input: readonly
+    options: [rising, flat, falling]
+  - key: ma20_slope
+    label: MA20 方向
+    data_type: enum
+    required: true
+    input: readonly
+    options: [rising, flat, falling]
+  - key: ma60_slope
+    label: MA60 方向
+    data_type: enum
+    required: true
+    input: readonly
+    options: [rising, flat, falling]
+  - key: ma_alignment
+    label: 均线排列
+    data_type: enum
+    required: true
+    input: readonly
+    options: [bullish, bearish, mixed]
+  - key: price_vs_ma10
+    label: 价格相对 MA10
+    data_type: enum
+    required: true
+    input: readonly
+    options: [above, below, near]
+  - key: price_vs_ma20
+    label: 价格相对 MA20
+    data_type: enum
+    required: true
+    input: readonly
+    options: [above, below, near]
+  - key: price_vs_ma60
+    label: 价格相对 MA60
+    data_type: enum
+    required: true
+    input: readonly
+    options: [above, below, near]
+  - key: ma_cross_events
+    label: 均线交叉事件
+    data_type: list_enum
+    required: false
+    input: readonly
+  - key: kdj_k
+    label: K 值
+    data_type: number
+    required: true
+    input: readonly
+  - key: kdj_d
+    label: D 值
+    data_type: number
+    required: true
+    input: readonly
+  - key: kdj_j
+    label: J 值
+    data_type: number
+    required: true
+    input: readonly
+  - key: kdj_cross
+    label: KDJ 交叉
+    data_type: enum
+    required: true
+    input: readonly
+    options: [golden, death, none]
+  - key: kdj_zone
+    label: KDJ 区域
+    data_type: enum
+    required: true
+    input: readonly
+    options: [overbought, neutral, oversold]
+  - key: kdj_bars_since_cross
+    label: 距离最近交叉 K 线数
+    data_type: integer
+    required: false
+    input: readonly
+  - key: rsi14_value
+    label: RSI14
+    data_type: number
+    required: true
+    input: readonly
+  - key: rsi14_zone
+    label: RSI14 区域
+    data_type: enum
+    required: true
+    input: readonly
+    options: [oversold, weak, bullish, overbought]
+  - key: rsi14_trend
+    label: RSI14 方向
+    data_type: enum
+    required: true
+    input: readonly
+    options: [rising, flat, falling]
+  - key: timeframe_score
+    label: 单周期评分
+    data_type: integer
+    required: true
+    input: readonly
+  - key: timeframe_bias
+    label: 单周期方向
+    data_type: enum
+    required: true
+    input: readonly
+    options_ref: enums.timeframe_bias
+  - key: triggered_bullish
+    label: 已触发看多信号
+    data_type: list_string
+    required: false
+    input: readonly
+  - key: triggered_bearish
+    label: 已触发看空信号
+    data_type: list_string
+    required: false
+    input: readonly
+  - key: rsi_chart_path
+    label: RSI 双栏图路径
+    data_type: string
+    required: false
+    input: readonly
+  - key: rule_set_version
+    label: 规则版本
+    data_type: string
+    required: true
+    input: readonly
+  - key: data_source
+    label: 行情数据源
+    data_type: string
+    required: true
+    input: readonly
+  - key: source_data_hash
+    label: 来源数据 Hash
+    data_type: string
+    required: true
+    input: readonly
+  - key: calculated_at
+    label: 计算时间
+    data_type: datetime
+    required: true
+    input: readonly

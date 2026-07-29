@@ -1,0 +1,28 @@
+version: tracking-policy-v1
+entry_rules:
+  manual_add:
+    enabled: true
+  analyst_threshold:
+    enabled: true
+    distinct_analyst_count: 2
+    simultaneous_mentions_required: false
+
+removal:
+  enabled: true
+  permanent_exclusion: false
+  record_removed_at: true
+
+reactivation:
+  condition: any_new_analyst_mention_after_removed_at
+  required_new_mentions: 1
+  position: append_to_end
+  restore_old_manual_order: false
+
+ordering:
+  first: manual_order_ascending
+  second: last_analyst_mention_at_descending
+  third: unique_analyst_count_descending
+  fourth: stock_name_ascending
+
+history:
+  preserve_old_daily_tracking_records: true

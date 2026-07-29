@@ -1,0 +1,210 @@
+# Obsidian Bases 视图蓝图；请在目标 Obsidian 版本中校验并由 UI 保存一次。
+filters:
+  and:
+    - 'is_template != true'
+    - 'file.inFolder("0-交易复盘")'
+properties:
+  published_at: {displayName: 原始发布时间}
+  primary_author: {displayName: 分析师}
+  institution: {displayName: 机构}
+  scope: {displayName: 范围}
+  subject: {displayName: 对象}
+  stance: {displayName: 方向}
+  horizon_bucket: {displayName: 周期}
+  change_type: {displayName: 变化}
+  headline: {displayName: 一句话结论}
+  source_item: {displayName: 原始来源}
+  review_status: {displayName: 审核}
+  market: {displayName: 市场}
+  benchmark: {displayName: 指数}
+  index_return: {displayName: 涨跌幅}
+  turnover: {displayName: 成交额}
+  trend_regime: {displayName: 趋势}
+  risk_regime: {displayName: 风险状态}
+  sector: {displayName: 板块}
+  daily_return: {displayName: 当日表现}
+  rank: {displayName: 排名}
+  relative_strength: {displayName: 相对强度}
+  rotation_stage: {displayName: 轮动阶段}
+  stock: {displayName: 股票}
+  tracking_status: {displayName: 跟踪状态}
+  timeframe_1h_bias: {displayName: 小时线}
+  timeframe_1d_bias: {displayName: 日线}
+  timeframe_1w_bias: {displayName: 周线}
+  multi_timeframe_resonance: {displayName: 多周期共振}
+  next_action: {displayName: 下一步动作}
+  plan_status: {displayName: 计划状态}
+  direction: {displayName: 交易方向}
+  entry_low: {displayName: 入场下限}
+  entry_high: {displayName: 入场上限}
+  stop_price: {displayName: 止损价}
+  target_1: {displayName: 第一目标}
+  planned_r_multiple: {displayName: 计划R}
+  completion_status: {displayName: 完成度}
+
+views:
+  - type: table
+    name: "01-当日分析师观点"
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "analyst"'
+        - 'review_date == this.date'
+        - or:
+            - 'review_status == "human_approved"'
+            - 'review_status == "human_corrected"'
+    groupBy:
+      property: primary_author
+      direction: ASC
+    order:
+      - published_at
+      - primary_author
+      - institution
+      - scope
+      - subject
+      - stance
+      - horizon_bucket
+      - change_type
+      - headline
+      - source_item
+      - file.name
+
+  - type: table
+    name: "01-重要观点变化"
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "analyst"'
+        - 'review_date == this.date'
+        - or:
+            - 'change_type == "upgraded"'
+            - 'change_type == "downgraded"'
+            - 'change_type == "reversed"'
+            - 'change_type == "withdrawn"'
+        - or:
+            - 'review_status == "human_approved"'
+            - 'review_status == "human_corrected"'
+    order:
+      - primary_author
+      - subject
+      - change_type
+      - stance
+      - horizon_bucket
+      - headline
+      - file.name
+
+  - type: table
+    name: "02-大盘快照"
+    filters:
+      and:
+        - 'type == "market.snapshot"'
+        - 'review_date == this.date'
+    order:
+      - market
+      - benchmark
+      - index_return
+      - turnover
+      - trend_regime
+      - risk_regime
+      - multi_timeframe_resonance
+      - headline
+      - file.name
+
+  - type: table
+    name: "02-大盘观点"
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'scope == "market"'
+        - 'review_date == this.date'
+        - or:
+            - 'review_status == "human_approved"'
+            - 'review_status == "human_corrected"'
+    order:
+      - author_role
+      - primary_author
+      - subject
+      - stance
+      - horizon_bucket
+      - headline
+      - file.name
+
+  - type: table
+    name: "03-重点板块"
+    filters:
+      and:
+        - 'type == "sector.snapshot"'
+        - 'review_date == this.date'
+        - 'tracking_status != "inactive"'
+    order:
+      - priority
+      - sector
+      - daily_return
+      - rank
+      - relative_strength
+      - rotation_stage
+      - multi_timeframe_resonance
+      - headline
+      - file.name
+
+  - type: table
+    name: "04-个股跟踪"
+    filters:
+      and:
+        - 'type == "stock.tracking"'
+        - 'review_date == this.date'
+        - 'tracking_status == "active"'
+    order:
+      - manual_order
+      - stock
+      - unique_analyst_count
+      - timeframe_1h_bias
+      - timeframe_1d_bias
+      - timeframe_1w_bias
+      - multi_timeframe_resonance
+      - latest_self_analysis
+      - active_analyst_views
+      - latest_comparisons
+      - next_action
+      - file.name
+
+  - type: table
+    name: "05-我的交易计划"
+    filters:
+      and:
+        - 'type == "trade.plan.snapshot"'
+        - 'review_date == this.date'
+    order:
+      - priority
+      - stock
+      - direction
+      - plan_status
+      - completion_status
+      - entry_low
+      - entry_high
+      - stop_price
+      - target_1
+      - planned_r_multiple
+      - primary_analysis
+      - review_status
+      - file.name
+
+  - type: table
+    name: "06-待验证与待处理"
+    filters:
+      or:
+        - and:
+            - 'review_status == "unreviewed"'
+        - and:
+            - 'type == "analysis.comparison"'
+            - 'comparison_status == "stale"'
+        - and:
+            - 'type == "trade.plan.snapshot"'
+            - 'completion_status == "incomplete"'
+        - and:
+            - 'type == "evaluation.record"'
+            - 'thesis_verdict == "unresolved"'
+    order:
+      - review_date
+      - type
+      - file.name

@@ -1,0 +1,513 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trade-plan-snapshot.schema.json",
+  "title": "交易计划每日快照",
+  "type": "object",
+  "required": [
+    "type",
+    "uid",
+    "schema_version",
+    "trade_case",
+    "stock",
+    "review_date",
+    "as_of",
+    "plan_status",
+    "completion_status",
+    "direction",
+    "primary_analysis",
+    "valid_from",
+    "ai_generated",
+    "review_status"
+  ],
+  "properties": {
+    "type": {
+      "const": "trade.plan.snapshot"
+    },
+    "uid": {
+      "$ref": "common-defs.schema.json#/$defs/uid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "trade_case": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "stock": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "review_date": {
+      "$ref": "common-defs.schema.json#/$defs/date"
+    },
+    "as_of": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "plan_status": {
+      "enum": [
+        "idea",
+        "draft",
+        "incomplete",
+        "planned",
+        "executable",
+        "triggered",
+        "cancelled",
+        "expired",
+        "completed"
+      ]
+    },
+    "completion_status": {
+      "enum": [
+        "incomplete",
+        "minimum_complete",
+        "complete"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "direction": {
+      "enum": [
+        "long",
+        "short"
+      ]
+    },
+    "primary_analysis": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "supporting_analyses": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "market_analyses": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "sector_analyses": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "comparison_refs": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "signal_snapshots": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "primary_hypothesis": {
+      "type": "string"
+    },
+    "supporting_evidence": {
+      "$ref": "common-defs.schema.json#/$defs/stringArray"
+    },
+    "invalidation_condition": {
+      "type": "string"
+    },
+    "expected_catalysts": {
+      "$ref": "common-defs.schema.json#/$defs/stringArray"
+    },
+    "holding_style": {
+      "enum": [
+        "intraday",
+        "short_term",
+        "swing",
+        "medium_term",
+        "long_term"
+      ]
+    },
+    "strategy_family": {
+      "enum": [
+        "trend_following",
+        "mean_reversion",
+        "breakout",
+        "event_driven",
+        "sector_rotation",
+        "relative_strength",
+        "fundamental_repricing",
+        "custom"
+      ]
+    },
+    "setup": {
+      "type": "string"
+    },
+    "trigger_method": {
+      "type": "string"
+    },
+    "execution_model": {
+      "enum": [
+        "single_entry",
+        "staged_entry",
+        "limit_order",
+        "market_after_trigger",
+        "vwap",
+        "custom"
+      ]
+    },
+    "risk_model": {
+      "enum": [
+        "fixed_price",
+        "fixed_percentage",
+        "atr",
+        "technical_invalidation",
+        "thesis_invalidation",
+        "time_stop",
+        "combined",
+        "custom"
+      ]
+    },
+    "exit_model": {
+      "enum": [
+        "fixed_target",
+        "staged_targets",
+        "trailing_stop",
+        "technical_exit",
+        "time_exit",
+        "thesis_exit",
+        "custom"
+      ]
+    },
+    "method_version": {
+      "type": "string"
+    },
+    "signal_rule_set_version": {
+      "type": "string"
+    },
+    "trigger_conditions": {
+      "$ref": "common-defs.schema.json#/$defs/conditionTree"
+    },
+    "entry_mode": {
+      "enum": [
+        "price_range",
+        "single_price",
+        "market_after_trigger",
+        "relative_to_level",
+        "pullback_zone"
+      ]
+    },
+    "entry_low": {
+      "type": "number"
+    },
+    "entry_high": {
+      "type": "number"
+    },
+    "entry_price": {
+      "type": "number"
+    },
+    "reference_level": {
+      "type": "number"
+    },
+    "entry_offset_pct_low": {
+      "type": "number"
+    },
+    "entry_offset_pct_high": {
+      "type": "number"
+    },
+    "stop_conditions": {
+      "$ref": "common-defs.schema.json#/$defs/conditionTree"
+    },
+    "stop_price": {
+      "type": "number"
+    },
+    "stop_pct": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stop_atr_multiple": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "time_stop_trading_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cancellation_conditions": {
+      "$ref": "common-defs.schema.json#/$defs/conditionTree"
+    },
+    "target_1": {
+      "type": "number"
+    },
+    "target_2": {
+      "type": "number"
+    },
+    "valid_from": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "validity_mode": {
+      "enum": [
+        "trading_days",
+        "fixed_date",
+        "until_event",
+        "manual"
+      ]
+    },
+    "validity_trading_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "valid_until": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "validity_event": {
+      "type": "string"
+    },
+    "risk_control_mode": {
+      "enum": [
+        "account_risk_pct",
+        "fixed_amount",
+        "position_cap_pct",
+        "risk_pct_and_position_cap"
+      ]
+    },
+    "risk_budget_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "risk_budget_amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "position_cap_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "position_size": {
+      "type": "number",
+      "minimum": 0
+    },
+    "planned_r_multiple": {
+      "type": "number"
+    },
+    "expected_holding_period": {
+      "type": "string"
+    },
+    "expected_volatility": {
+      "type": "number"
+    },
+    "expected_mfe": {
+      "type": "number"
+    },
+    "expected_mae": {
+      "type": "number"
+    },
+    "benchmark": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "evaluation_policy": {
+      "type": "string"
+    },
+    "evaluation_horizons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "1d",
+          "5d",
+          "20d",
+          "60d"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "evaluation_status": {
+      "enum": [
+        "not_scheduled",
+        "scheduled",
+        "partially_evaluated",
+        "completed"
+      ]
+    },
+    "next_evaluation_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "deferred_fields": {
+      "$ref": "common-defs.schema.json#/$defs/stringArray"
+    },
+    "waived_fields": {
+      "$ref": "common-defs.schema.json#/$defs/stringArray"
+    },
+    "not_applicable_fields": {
+      "$ref": "common-defs.schema.json#/$defs/stringArray"
+    },
+    "next_completion_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "ai_generated": {
+      "type": "boolean"
+    },
+    "review_status": {
+      "$ref": "common-defs.schema.json#/$defs/reviewStatus"
+    },
+    "reviewed_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "entry_mode": {
+            "enum": [
+              "price_range",
+              "pullback_zone"
+            ]
+          }
+        },
+        "required": [
+          "entry_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "entry_low",
+          "entry_high"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_mode": {
+            "const": "single_price"
+          }
+        },
+        "required": [
+          "entry_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "entry_price"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entry_mode": {
+            "const": "relative_to_level"
+          }
+        },
+        "required": [
+          "entry_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "reference_level",
+          "entry_offset_pct_low",
+          "entry_offset_pct_high"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validity_mode": {
+            "const": "trading_days"
+          }
+        },
+        "required": [
+          "validity_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "validity_trading_days"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validity_mode": {
+            "const": "fixed_date"
+          }
+        },
+        "required": [
+          "validity_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "valid_until"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "validity_mode": {
+            "const": "until_event"
+          }
+        },
+        "required": [
+          "validity_mode"
+        ]
+      },
+      "then": {
+        "required": [
+          "validity_event"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "plan_status": {
+            "const": "executable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "trigger_conditions",
+          "entry_mode",
+          "stop_conditions",
+          "cancellation_conditions",
+          "validity_mode",
+          "risk_control_mode",
+          "reviewed_at"
+        ],
+        "properties": {
+          "review_status": {
+            "enum": [
+              "human_approved",
+              "human_corrected"
+            ]
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "risk_budget_pct"
+            ]
+          },
+          {
+            "required": [
+              "risk_budget_amount"
+            ]
+          },
+          {
+            "required": [
+              "position_cap_pct"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "not": {
+              "const": "unreviewed"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewed_at"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

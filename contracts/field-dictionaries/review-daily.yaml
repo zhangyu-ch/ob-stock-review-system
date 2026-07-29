@@ -1,0 +1,17 @@
+object_type: review.daily
+version: "1.0.0"
+description: 每日复盘主页面及当天聚合状态。
+fields:
+  - {key: type, label: 对象类型, data_type: enum, fixed_value: review.daily, required: true, input: hidden}
+  - {key: date, label: 复盘日期, data_type: date, required: true, input: date}
+  - {key: market, label: 主要市场, data_type: obsidian_link, required: true, input: market_picker}
+  - {key: review_status, label: 复盘状态, data_type: enum, required: true, default: open, input: select, options: [open, closed, reopened]}
+  - {key: opened_at, label: 打开时间, data_type: datetime, required: true, input: generated_readonly}
+  - {key: last_refreshed_at, label: 最近刷新时间, data_type: datetime, required: false, input: generated_readonly}
+  - {key: closed_at, label: 关闭时间, data_type: datetime, required_when: review_status == closed, input: managed_readonly}
+  - {key: ai_synthesis_status, label: AI 摘要状态, data_type: enum, required: true, default: not_generated, input: readonly, options_ref: enums.ai_synthesis_status}
+  - {key: ai_synthesis_input_hash, label: AI 摘要输入 Hash, data_type: string, required: false, input: readonly}
+  - {key: ai_synthesis_version, label: AI 摘要版本, data_type: string, required: false, input: readonly}
+  - {key: ai_synthesis_generated_at, label: AI 摘要生成时间, data_type: datetime, required: false, input: readonly}
+  - {key: ai_synthesis_approved_at, label: AI 摘要批准时间, data_type: datetime, required: false, input: readonly}
+  - {key: pending_revision_draft, label: 是否存在摘要修订草稿, data_type: boolean, required: true, default: false, input: readonly}

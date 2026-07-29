@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_system": "feishu",
+  "conversation_id": "oc_demo_stock_research",
+  "conversation_name": "股票研究群（演示）",
+  "exported_at": "2026-07-27T20:30:00+08:00",
+  "message_count": 4,
+  "asset_count": 1,
+  "content_hash": "sha256:66944ecb9b5a7a92731602bc043ef6acf3f225641b6b36d6f32dd3239a708a1c",
+  "command": "demo fixture; no live Feishu call",
+  "cli_version": "demo-v1"
+}

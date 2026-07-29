@@ -1,0 +1,52 @@
+# 嵌入分析师实体页面时，this.file 表示当前分析师。
+filters:
+  and:
+    - 'is_template != true'
+    - 'file.inFolder("0-交易复盘")'
+views:
+  - type: table
+    name: 今日观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "analyst"'
+        - 'authors.contains(this.file)'
+        - 'review_date == today()'
+    order: [decision_at, scope, subject, stance, horizon_bucket, change_type, file.name]
+
+  - type: table
+    name: 全部历史观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "analyst"'
+        - 'authors.contains(this.file)'
+    order: [decision_at, scope, subject, stance, horizon_bucket, change_type, source_item, file.name]
+
+  - type: table
+    name: 个股观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'authors.contains(this.file)'
+        - 'scope == "stock"'
+    groupBy: {property: subject, direction: ASC}
+    order: [decision_at, stance, horizon_bucket, change_type, file.name]
+
+  - type: table
+    name: 板块观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'authors.contains(this.file)'
+        - 'scope == "sector"'
+    groupBy: {property: subject, direction: ASC}
+    order: [decision_at, stance, horizon_bucket, file.name]
+
+  - type: table
+    name: 与我的观点对照
+    filters:
+      and:
+        - 'type == "analysis.comparison"'
+        - 'analyst == this.file'
+    order: [comparison_as_of, self_analysis, agreement_level, comparison_status, file.name]

@@ -1,0 +1,8 @@
+name: daily-summary
+version: "1.0.0"
+description: 根据已审核记录生成每日复盘 AI 摘要草稿。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: repository models and contracts/schemas
+output_contract: pydantic structured output
+feedback_log: data/audit/human-feedback.jsonl

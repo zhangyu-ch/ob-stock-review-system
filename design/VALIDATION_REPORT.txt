@@ -1,0 +1,3 @@
+Package validation passed: YAML, JSON Schemas, and HTML local references are valid.
+Validation passed: 11 JSON examples and 3 chat messages.
+Vault layout validation: business files are scoped to 0-交易复盘 and Bases include the managed-root filter.

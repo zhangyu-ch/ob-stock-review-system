@@ -1,0 +1,46 @@
+filters:
+  and:
+    - 'is_template != true'
+    - 'file.inFolder("0-交易复盘")'
+views:
+  - type: table
+    name: AI 已审待人工处理
+    filters:
+      and:
+        - 'review_status == "ai_reviewed"'
+    order: [type, review_date, created_at, file.name]
+
+  - type: table
+    name: 新概念待批准
+    filters:
+      and:
+        - 'type == "classification.candidate"'
+        - 'review_status != "human_approved"'
+        - 'review_status != "human_corrected"'
+        - 'review_status != "human_rejected"'
+    order: [candidate_name, suggested_type, ai_confidence, source_analysis, file.name]
+
+  - type: table
+    name: 对照已过期
+    filters:
+      and:
+        - 'type == "analysis.comparison"'
+        - 'comparison_status == "stale"'
+    order: [comparison_as_of, analyst, self_analysis, file.name]
+
+  - type: table
+    name: 交易计划待补全
+    filters:
+      and:
+        - 'type == "trade.plan.snapshot"'
+        - 'completion_status == "incomplete"'
+    order: [next_completion_at, review_date, stock, plan_status, deferred_fields, file.name]
+
+  - type: table
+    name: 到期评估
+    filters:
+      and:
+        - 'type == "trade.plan.snapshot"'
+        - 'next_evaluation_at <= now()'
+        - 'evaluation_status != "completed"'
+    order: [next_evaluation_at, stock, evaluation_policy, file.name]

@@ -1,0 +1,55 @@
+form_id: chat-source-review-v1
+object_types:
+  - source.item
+  - analysis.candidate
+label: 聊天来源与观点候选审核
+layout: three_panel
+panels:
+  source:
+    label: 原始聊天上下文
+    displays:
+      - conversation_name
+      - message_timeline
+      - speaker
+      - sent_at
+      - text_blocks
+      - image_assets
+      - image_ocr
+      - image_summary
+      - reply_and_quote_relationships
+  candidate:
+    label: AI 拆分和标注
+    fields:
+      - source_item_boundary
+      - primary_author
+      - scope
+      - subject
+      - classifications
+      - stance
+      - horizon_bucket
+      - headline
+      - source_evidence
+      - ai_confidence
+      - detected_uncertainties
+  formal_preview:
+    label: 正式记录预览
+    fields:
+      - analysis_record_preview
+      - classification_candidates
+      - review_status
+      - reviewed_at
+
+actions:
+  - approve
+  - edit_and_approve
+  - split_candidate
+  - merge_candidates
+  - reject
+  - request_more_context
+
+rules:
+  - analyst_candidate_requires_source_evidence
+  - unknown_subject_must_not_be_guessed
+  - unclear_horizon_stays_unclear
+  - image_derived_claim_must_reference_original_asset
+  - formal_record_written_only_after_human_approval_or_correction

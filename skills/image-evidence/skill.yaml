@@ -1,0 +1,8 @@
+name: image-evidence
+version: "1.0.0"
+description: 对飞书聊天图片进行 OCR 与证据摘要，保留不确定性。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: ImageEvidenceRequest + image bytes
+output_contract: ImageEvidenceResult
+feedback_log: data/audit/human-feedback.jsonl

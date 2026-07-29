@@ -1,0 +1,14 @@
+services:
+  stock-review-service:
+    build:
+      context: .
+      dockerfile: services/stock-review-service/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${OBSR_PORT:-8765}:8765"
+    volumes:
+      - ./skills:/app/skills:ro
+      - ./contracts:/app/contracts:ro
+      - ./data:/app/data
+    restart: unless-stopped

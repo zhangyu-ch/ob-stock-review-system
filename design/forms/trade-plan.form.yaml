@@ -1,0 +1,270 @@
+form_id: trade-plan-v1
+object_type: trade.plan.snapshot
+label: 创建或补全交易计划
+layout: five_step_wizard
+schema_ref: schemas/trade-plan-snapshot.schema.json
+field_rules_ref: config/trade-plan-field-rules-v1.yaml
+condition_catalog_ref: config/condition-catalog-v1.yaml
+
+ui_principles:
+  - stable_english_codes_chinese_labels
+  - fixed_options_before_free_text
+  - relationship_fields_use_note_picker
+  - advanced_fields_collapsed_by_default
+  - field_disposition_available_for_advanced_fields
+  - no_executable_status_until_minimum_validation_passes
+
+steps:
+  - id: basic
+    label: 1. 基本信息
+    sections:
+      identity:
+        label: 计划身份
+        fields:
+          - trade_case
+          - stock
+          - review_date
+          - as_of
+          - plan_status
+          - priority
+          - direction
+      source:
+        label: 主来源分析
+        fields:
+          - primary_analysis
+        defaults:
+          primary_analysis: current_self_analysis_note_if_available
+        rules:
+          - primary_analysis_must_be_self_analysis
+          - stock_defaults_from_primary_analysis_subject
+          - direction_suggested_from_primary_analysis_stance_but_requires_human_confirmation
+      method_summary:
+        label: 方法概览
+        fields:
+          - holding_style
+          - strategy_family
+          - setup
+          - trigger_method
+        defaults:
+          validity_trading_days_from_holding_style: true
+
+  - id: trigger_entry
+    label: 2. 触发与入场
+    sections:
+      trigger:
+        label: 触发条件
+        widget: condition_builder
+        target_field: trigger_conditions
+        capabilities:
+          - up_to_three_groups
+          - group_logic_all_or_any
+          - timeframes_one_hour_one_day_one_week_multi
+          - fixed_condition_catalog
+          - structured_custom_condition
+        defaults:
+          suggest_from_current_signal_snapshots: true
+          suggest_multi_timeframe_resonance: true
+      entry:
+        label: 入场方式
+        fields:
+          - entry_mode
+          - entry_low
+          - entry_high
+          - entry_price
+          - reference_level
+          - entry_offset_pct_low
+          - entry_offset_pct_high
+        dynamic_rules:
+          price_range:
+            show: [entry_low, entry_high]
+          pullback_zone:
+            show: [entry_low, entry_high]
+          single_price:
+            show: [entry_price]
+          market_after_trigger:
+            show: []
+          relative_to_level:
+            show: [reference_level, entry_offset_pct_low, entry_offset_pct_high]
+        validation:
+          - entry_low_lte_entry_high
+          - relative_offsets_low_lte_high
+
+  - id: risk_exit
+    label: 3. 风险与退出
+    sections:
+      stop:
+        label: 止损或风险退出
+        widget: stop_builder
+        target_field: stop_conditions
+        modes:
+          - fixed_price
+          - fixed_percentage
+          - atr
+          - technical_invalidation
+          - thesis_invalidation
+          - time_stop
+          - combined
+          - custom
+        dynamic_fields:
+          fixed_price: [stop_price]
+          fixed_percentage: [stop_pct]
+          atr: [stop_atr_multiple]
+          time_stop: [time_stop_trading_days]
+          technical_invalidation: [invalidation_condition]
+          thesis_invalidation: [primary_analysis]
+      cancellation:
+        label: 计划取消条件
+        widget: cancellation_builder
+        target_field: cancellation_conditions
+        default_conditions:
+          - expired_without_trigger
+        suggestions:
+          - source_thesis_invalidated
+          - market_turns_bearish
+          - sector_turns_bearish
+          - opposite_multi_timeframe_resonance
+          - risk_reward_below_minimum
+          - price_gaps_beyond_reasonable_entry
+          - expected_catalyst_invalidated
+      targets:
+        label: 目标与退出
+        fields:
+          - target_1
+          - target_2
+          - exit_model
+        field_disposition:
+          target_2: true
+      validity:
+        label: 有效期
+        fields:
+          - valid_from
+          - validity_mode
+          - validity_trading_days
+          - valid_until
+          - validity_event
+        defaults:
+          valid_from: now
+          validity_trading_days_by_holding_style:
+            intraday: 1
+            short_term: 3
+            swing: 5
+            medium_term: 20
+            long_term: null
+      risk:
+        label: 风险额度与仓位
+        fields:
+          - risk_control_mode
+          - risk_budget_pct
+          - risk_budget_amount
+          - position_cap_pct
+          - position_size
+          - planned_r_multiple
+        defaults:
+          from_user_profile:
+            - risk_control_mode
+            - risk_budget_pct
+            - position_cap_pct
+        rules:
+          - defaults_require_human_confirmation
+          - position_size_may_be_calculated
+          - planned_r_multiple_calculated_when_possible
+
+  - id: sources_evidence
+    label: 4. 来源与证据
+    sections:
+      relations:
+        label: 上下文与来源
+        fields:
+          - supporting_analyses
+          - market_analyses
+          - sector_analyses
+          - comparison_refs
+          - signal_snapshots
+        suggestions:
+          - latest_same_stock_self_analyses
+          - same_day_market_analyses
+          - same_day_related_sector_analyses
+          - latest_per_analyst_comparisons
+          - latest_completed_1h_1d_1w_signal_snapshots
+      thesis:
+        label: 核心交易逻辑
+        fields:
+          - primary_hypothesis
+          - supporting_evidence
+          - invalidation_condition
+          - expected_catalysts
+        ai_behavior:
+          may_generate_draft: true
+          may_not_decide_final_position_or_risk: true
+          all_ai_content_requires_human_review: true
+
+  - id: advanced_evaluation
+    label: 5. 高级研究与评估
+    collapsed_by_default: true
+    sections:
+      methods:
+        label: 方法版本
+        fields:
+          - execution_model
+          - risk_model
+          - exit_model
+          - method_version
+          - signal_rule_set_version
+      expectations:
+        label: 预期与假设
+        fields:
+          - expected_holding_period
+          - expected_volatility
+          - expected_mfe
+          - expected_mae
+        field_disposition: true
+      evaluation:
+        label: 后验评估预留
+        fields:
+          - benchmark
+          - evaluation_policy
+          - evaluation_horizons
+          - evaluation_status
+          - next_evaluation_at
+        defaults:
+          evaluation_horizons: [1d, 5d, 20d, 60d]
+        field_disposition: true
+      completion:
+        label: 完成度与审核
+        fields:
+          - deferred_fields
+          - waived_fields
+          - not_applicable_fields
+          - next_completion_at
+          - review_status
+          - reviewed_at
+
+footer_actions:
+  save_draft:
+    allowed_at_any_time: true
+    resulting_status: draft_or_incomplete
+  mark_field_deferred:
+    allowed_for: advanced_fields
+  mark_field_waived:
+    allowed_for: advanced_fields
+  mark_field_not_applicable:
+    allowed_for: advanced_fields
+  validate_minimum:
+    runs: executable_requirements
+  approve_plan:
+    requires_human_review: true
+  set_executable:
+    requires:
+      - minimum_validation_passed
+      - review_status_in_human_approved_or_corrected
+
+human_readable_preview:
+  show:
+    - core_hypothesis
+    - trigger_summary
+    - entry_summary
+    - risk_summary
+    - cancellation_summary
+    - validity_summary
+    - sources
+    - missing_or_disposed_fields

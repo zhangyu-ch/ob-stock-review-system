@@ -1,0 +1,120 @@
+version: trade-plan-field-rules-v1
+storage:
+  keys: en_snake_case
+  ui_labels: zh-CN
+  enum_storage: stable_english_codes
+  relationships: obsidian_links
+
+wizard_steps:
+  - id: basic
+    label: 基本信息
+  - id: trigger_entry
+    label: 触发与入场
+  - id: risk_exit
+    label: 风险与退出
+  - id: sources_evidence
+    label: 来源与证据
+  - id: advanced_evaluation
+    label: 高级研究与评估
+
+executable_requirements:
+  all_required:
+    - stock
+    - direction
+    - primary_analysis
+    - valid_from
+  at_least_one_trigger_condition: true
+  entry_requirement:
+    any_of:
+      - entry_price_or_range
+      - market_after_trigger
+      - relative_to_level
+  stop_requirement:
+    at_least_one: true
+  cancellation_requirement:
+    at_least_one: true
+  validity_requirement:
+    at_least_one:
+      - valid_until
+      - validity_trading_days
+      - until_event
+  risk_requirement:
+    at_least_one:
+      - risk_budget_pct
+      - risk_budget_amount
+      - position_cap_pct
+  review_status_allowed:
+    - human_approved
+    - human_corrected
+
+required_fields_cannot_be_waived:
+  - stock
+  - direction
+  - primary_analysis
+  - trigger_conditions
+  - entry_mode
+  - stop_conditions
+  - cancellation_conditions
+  - validity
+  - risk_budget_or_position_cap
+
+advanced_fields_may_be_disposed:
+  - secondary_analysis
+  - expected_catalysts
+  - expected_holding_period
+  - expected_volatility
+  - expected_mfe
+  - expected_mae
+  - benchmark
+  - evaluation_policy
+  - evaluation_horizons
+  - target_2
+
+field_disposition_lists:
+  deferred_fields:
+    meaning: 稍后补充
+    allow_revisit_date: true
+  waived_fields:
+    meaning: 人工明确决定不填写
+  not_applicable_fields:
+    meaning: 当前计划不适用
+
+plan_status_transitions:
+  idea: [draft, cancelled]
+  draft: [incomplete, planned, cancelled]
+  incomplete: [draft, planned, cancelled]
+  planned: [executable, cancelled, expired]
+  executable: [triggered, cancelled, expired]
+  triggered: [completed, cancelled]
+  cancelled: []
+  expired: []
+  completed: []
+
+validity_defaults:
+  intraday: 1
+  short_term: 3
+  swing: 5
+  medium_term: 20
+  long_term: null
+  unit: trading_days
+  user_may_override: true
+
+condition_builder:
+  max_groups_v1: 3
+  group_logic: [all, any]
+  condition_logic: [and, or]
+  custom_condition_allowed: true
+  custom_condition_requires:
+    - label
+    - timeframe
+    - operator
+    - description_or_value
+
+primary_analysis:
+  cardinality: one
+  default: current_self_analysis_note
+supporting_relations:
+  market_analysis: many
+  sector_analysis: many
+  analyst_comparisons: many
+  signal_snapshots: many

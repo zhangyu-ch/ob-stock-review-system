@@ -1,0 +1,315 @@
+openapi: 3.1.0
+info:
+  title: OB 股票复盘系统预留 API
+  version: 1.0.0
+  description: |
+    本合同用于冻结未来外部服务与 Obsidian 插件之间的接口边界。
+    V1 设计阶段保留接口，不要求立即实现。
+servers:
+  - url: http://127.0.0.1:8765
+    description: 本地服务示例
+
+tags:
+  - name: Signals
+  - name: Analyses
+  - name: Trades
+  - name: Evaluations
+  - name: Statistics
+
+paths:
+  /v1/signals/calculate:
+    post:
+      tags: [Signals]
+      summary: 计算技术信号和多周期共振
+      operationId: calculateSignals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalCalculationRequest'
+      responses:
+        '200':
+          description: 每个周期的 signal.snapshot 以及共振摘要
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [snapshots, resonance]
+                properties:
+                  snapshots:
+                    type: array
+                    items:
+                      $ref: ../schemas/signal-snapshot.schema.json
+                  resonance:
+                    $ref: '#/components/schemas/ResonanceSummary'
+
+  /v1/analyses/compare:
+    post:
+      tags: [Analyses]
+      summary: 将我的一条观点逐分析师生成独立对照
+      operationId: compareAnalyses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisComparisonRequest'
+      responses:
+        '200':
+          description: 一名分析师对应一条 comparison
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../schemas/analysis-comparison.schema.json
+
+  /v1/trades/generate:
+    post:
+      tags: [Trades]
+      summary: 从分析、环境和信号生成交易计划草稿
+      operationId: generateTradePlan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TradeGenerationRequest'
+      responses:
+        '200':
+          description: 交易计划草稿；不得自动成为 executable
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/trade-plan-snapshot.schema.json
+
+  /v1/evaluations/viewpoints/compute:
+    post:
+      tags: [Evaluations]
+      summary: 计算一条观点在指定周期上的后验结果
+      operationId: evaluateViewpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluationRequest'
+      responses:
+        '200':
+          description: 评估记录
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/evaluation-record.schema.json
+
+  /v1/evaluations/trades/compute:
+    post:
+      tags: [Evaluations]
+      summary: 计算交易计划或执行评估
+      operationId: evaluateTrade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluationRequest'
+      responses:
+        '200':
+          description: 一个或多个评估记录
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../schemas/evaluation-record.schema.json
+
+  /v1/evaluations/signals/batch:
+    post:
+      tags: [Evaluations]
+      summary: 在指定样本和时间范围内批量评估信号规则
+      operationId: evaluateSignalRuleBatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalBatchEvaluationRequest'
+      responses:
+        '202':
+          description: 已创建批量任务
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsyncJob'
+
+  /v1/evaluations/due:
+    get:
+      tags: [Evaluations]
+      summary: 查询到期评估任务
+      operationId: getDueEvaluations
+      parameters:
+        - in: query
+          name: before
+          schema: {type: string, format: date-time}
+        - in: query
+          name: target_type
+          schema:
+            enum: [viewpoint, trade_plan, trade_execution, signal_rule]
+      responses:
+        '200':
+          description: 待评估目标
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [target_id, target_type, due_at]
+                  properties:
+                    target_id: {type: string}
+                    target_type: {type: string}
+                    due_at: {type: string, format: date-time}
+
+  /v1/stats/analysts:
+    get:
+      tags: [Statistics]
+      summary: 获取分析师统计
+      operationId: getAnalystStats
+      parameters:
+        - in: query
+          name: analyst_id
+          schema: {type: string}
+        - in: query
+          name: horizon
+          schema: {type: string}
+        - in: query
+          name: classification_id
+          schema: {type: string}
+      responses:
+        '200':
+          description: 分析师分层统计
+
+  /v1/stats/strategies:
+    get:
+      tags: [Statistics]
+      summary: 获取交易方法统计
+      operationId: getStrategyStats
+      responses:
+        '200': {description: 策略统计}
+
+  /v1/stats/signals:
+    get:
+      tags: [Statistics]
+      summary: 获取信号规则统计
+      operationId: getSignalStats
+      parameters:
+        - in: query
+          name: universe_id
+          required: true
+          schema: {type: string}
+        - in: query
+          name: rule_version
+          schema: {type: string}
+      responses:
+        '200': {description: 信号统计}
+
+components:
+  schemas:
+    SignalCalculationRequest:
+      type: object
+      required: [subject, as_of, timeframes, rule_set_version, data_source]
+      properties:
+        subject: {type: string}
+        as_of: {type: string, format: date-time}
+        timeframes:
+          type: array
+          items:
+            enum: [one_hour, one_day, one_week]
+        rule_set_version: {type: string}
+        data_source: {type: string}
+        completed_bars_only: {type: boolean, const: true}
+
+    ResonanceSummary:
+      type: object
+      required: [one_hour, one_day, one_week, resonance]
+      properties:
+        one_hour: {enum: [bullish, neutral, bearish]}
+        one_day: {enum: [bullish, neutral, bearish]}
+        one_week: {enum: [bullish, neutral, bearish]}
+        resonance: {enum: [bullish, bearish, non_resonant]}
+        strength: {enum: [two_of_three, three_of_three]}
+
+    AnalysisComparisonRequest:
+      type: object
+      required: [self_analysis_id, analyst_ids, comparison_mode, comparison_depth]
+      properties:
+        self_analysis_id: {type: string}
+        analyst_ids:
+          type: array
+          minItems: 1
+          items: {type: string}
+          uniqueItems: true
+        comparison_mode: {enum: [as_of, current]}
+        comparison_depth: {enum: [brief, standard, deep]}
+        comparison_as_of: {type: string, format: date-time}
+
+    TradeGenerationRequest:
+      type: object
+      required: [primary_analysis_id]
+      properties:
+        primary_analysis_id: {type: string}
+        supporting_analysis_ids:
+          type: array
+          items: {type: string}
+        comparison_ids:
+          type: array
+          items: {type: string}
+        signal_snapshot_ids:
+          type: array
+          items: {type: string}
+        market_analysis_ids:
+          type: array
+          items: {type: string}
+        sector_analysis_ids:
+          type: array
+          items: {type: string}
+        user_profile_id: {type: string}
+        output_status:
+          type: string
+          const: draft
+
+    EvaluationRequest:
+      type: object
+      required: [target_id, target_type, evaluation_horizons, evaluation_policy]
+      properties:
+        target_id: {type: string}
+        target_type:
+          enum: [viewpoint, trade_plan, trade_execution, signal_rule]
+        evaluation_horizons:
+          type: array
+          items: {enum: [1d, 5d, 20d, 60d]}
+        evaluation_policy: {type: string}
+        data_provider: {type: string}
+
+    SignalBatchEvaluationRequest:
+      type: object
+      required: [rule_id, rule_version, universe_id, date_from, date_to, horizons]
+      properties:
+        rule_id: {type: string}
+        rule_version: {type: string}
+        universe_id: {type: string}
+        selection_policy: {type: string}
+        date_from: {type: string, format: date}
+        date_to: {type: string, format: date}
+        horizons:
+          type: array
+          items: {enum: [1d, 5d, 20d, 60d]}
+
+    AsyncJob:
+      type: object
+      required: [job_id, status, created_at]
+      properties:
+        job_id: {type: string}
+        status: {enum: [queued, running, completed, failed]}
+        created_at: {type: string, format: date-time}

@@ -1,0 +1,142 @@
+object_type: stock.tracking
+version: "1.0.0"
+description: 某只重点股票在某一天的跟踪状态与行动摘要。
+fields:
+  - key: type
+    label: 对象类型
+    data_type: enum
+    fixed_value: stock.tracking
+    required: true
+    input: hidden
+  - key: uid
+    label: 稳定 ID
+    data_type: string
+    required: true
+    input: generated_readonly
+  - key: stock
+    label: 股票
+    data_type: obsidian_link
+    required: true
+    input: stock_picker
+  - key: review_date
+    label: 每日复盘日期
+    data_type: date
+    required: true
+    input: date
+  - key: as_of
+    label: 跟踪时点
+    data_type: datetime
+    required: true
+    input: datetime
+  - key: classifications
+    label: 当时的行业、主题和概念
+    data_type: list_link
+    required: false
+    input: classification_multi_picker
+  - key: tracking_status
+    label: 跟踪状态
+    data_type: enum
+    required: true
+    input: select
+    options_ref: enums.tracking_status
+  - key: tracking_source
+    label: 进入或重新进入原因
+    data_type: enum
+    required: true
+    input: readonly_or_select
+    options_ref: enums.tracking_source
+  - key: manual_order
+    label: 手工顺序
+    data_type: integer
+    required: false
+    input: reorder_handle_or_number
+  - key: unique_analyst_count
+    label: 历史不同分析师数量
+    data_type: integer
+    required: true
+    input: readonly
+  - key: first_analyst_mention_at
+    label: 第一次分析师提及时间
+    data_type: datetime
+    required: false
+    input: readonly
+  - key: last_analyst_mention_at
+    label: 最近分析师提及时间
+    data_type: datetime
+    required: false
+    input: readonly
+  - key: removed_at
+    label: 手工删除时间
+    data_type: datetime
+    required_when: tracking_status == removed
+    input: managed_readonly
+  - key: reactivated_at
+    label: 重新激活时间
+    data_type: datetime
+    required_when: tracking_source == analyst_remention
+    input: managed_readonly
+  - key: signal_snapshots
+    label: 多周期信号快照
+    data_type: list_link
+    required: false
+    input: signal_snapshot_picker
+  - key: timeframe_1h_bias
+    label: 小时线方向
+    data_type: enum
+    required: false
+    input: readonly
+    options_ref: enums.timeframe_bias
+  - key: timeframe_1d_bias
+    label: 日线方向
+    data_type: enum
+    required: false
+    input: readonly
+    options_ref: enums.timeframe_bias
+  - key: timeframe_1w_bias
+    label: 周线方向
+    data_type: enum
+    required: false
+    input: readonly
+    options_ref: enums.timeframe_bias
+  - key: multi_timeframe_resonance
+    label: 多周期共振
+    data_type: enum
+    required: false
+    input: readonly
+    options_ref: enums.resonance
+  - key: resonance_strength
+    label: 共振强度
+    data_type: enum
+    required: false
+    input: readonly
+    options: [two_of_three, three_of_three]
+  - key: latest_self_analysis
+    label: 最新我的观点
+    data_type: obsidian_link
+    required: false
+    input: analysis_picker
+  - key: active_analyst_views
+    label: 当前有效分析师观点
+    data_type: list_link
+    required: false
+    input: managed_multi_link
+  - key: latest_comparisons
+    label: 最新逐分析师对照
+    data_type: list_link
+    required: false
+    input: managed_multi_link
+  - key: next_action
+    label: 下一步动作
+    data_type: string
+    required: false
+    input: text
+  - key: next_review_date
+    label: 下次复核日期
+    data_type: date
+    required: false
+    input: date
+  - key: headline
+    label: 今日跟踪摘要
+    data_type: string
+    required: false
+    input: text

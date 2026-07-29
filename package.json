@@ -1,0 +1,17 @@
+{
+  "name": "ob-stock-review-system",
+  "version": "0.1.1",
+  "private": true,
+  "workspaces": [
+    "apps/obsidian-plugin"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace apps/obsidian-plugin",
+    "test:plugin": "npm run test --workspace apps/obsidian-plugin",
+    "lint:plugin": "npm run lint --workspace apps/obsidian-plugin",
+    "package:plugin": "npm run package --workspace apps/obsidian-plugin"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,79 @@
+object_type: trade.plan.snapshot
+version: "1.0.0"
+description: 某一天可回放的交易计划状态，采用研究归因与评估版结构。
+form: forms/trade-plan.form.yaml
+validation: config/trade-plan-field-rules-v1.yaml
+fields:
+  - {key: type, label: 对象类型, data_type: enum, fixed_value: trade.plan.snapshot, required: true, input: hidden}
+  - {key: uid, label: 稳定 ID, data_type: string, required: true, input: generated_readonly}
+  - {key: schema_version, label: Schema 版本, data_type: string, required: true, default: "1.0.0", input: hidden}
+  - {key: trade_case, label: 交易案例, data_type: obsidian_link, required: true, input: trade_case_picker_or_create}
+  - {key: stock, label: 股票, data_type: obsidian_link, required: true, input: stock_picker}
+  - {key: review_date, label: 每日复盘日期, data_type: date, required: true, input: date}
+  - {key: as_of, label: 计划状态时点, data_type: datetime, required: true, input: datetime}
+  - {key: plan_status, label: 计划状态, data_type: enum, required: true, default: draft, input: select, options_ref: enums.plan_status}
+  - {key: completion_status, label: 完成度, data_type: enum, required: true, default: incomplete, input: managed_readonly, options_ref: enums.completion_status}
+  - {key: priority, label: 优先级, data_type: integer, required: false, input: slider, validation: 1_to_5}
+  - {key: direction, label: 交易方向, data_type: enum, required: true, input: segmented_select, options_ref: enums.trade_direction}
+  - {key: primary_analysis, label: 主来源分析, data_type: obsidian_link, required: true, input: analysis_picker, filter: "author_role == self"}
+  - {key: supporting_analyses, label: 其他分析依据, data_type: list_link, required: false, input: analysis_multi_picker}
+  - {key: market_analyses, label: 大盘分析, data_type: list_link, required: false, input: analysis_multi_picker, filter: "scope == market"}
+  - {key: sector_analyses, label: 板块分析, data_type: list_link, required: false, input: analysis_multi_picker, filter: "scope == sector"}
+  - {key: comparison_refs, label: 逐分析师对照, data_type: list_link, required: false, input: comparison_multi_picker}
+  - {key: signal_snapshots, label: 多周期信号快照, data_type: list_link, required: false, input: signal_snapshot_multi_picker}
+  - {key: primary_hypothesis, label: 核心交易假设, data_type: markdown, required: false, input: multiline_ai_draft}
+  - {key: supporting_evidence, label: 支持证据, data_type: list_string, required: false, input: repeatable_multiline}
+  - {key: invalidation_condition, label: 观点失效条件, data_type: markdown, required: false, input: multiline_or_reference}
+  - {key: expected_catalysts, label: 预期催化剂, data_type: list_string, required: false, input: repeatable_text}
+  - {key: holding_style, label: 持有方式, data_type: enum, required: false, input: select, options_ref: enums.holding_style}
+  - {key: strategy_family, label: 策略家族, data_type: enum, required: false, input: select, options_ref: enums.strategy_family}
+  - {key: setup, label: 机会结构, data_type: obsidian_link_or_enum, required: false, input: method_picker_or_select}
+  - {key: trigger_method, label: 触发方法, data_type: obsidian_link_or_enum, required: false, input: method_picker_or_select}
+  - {key: execution_model, label: 执行模型, data_type: enum, required: false, input: select, options_ref: enums.execution_model}
+  - {key: risk_model, label: 风险模型, data_type: enum, required: false, input: select, options_ref: enums.risk_model}
+  - {key: exit_model, label: 退出模型, data_type: enum, required: false, input: select, options_ref: enums.exit_model}
+  - {key: method_version, label: 方法版本, data_type: string, required: false, input: text_or_readonly}
+  - {key: signal_rule_set_version, label: 信号规则版本, data_type: string, required: false, input: readonly}
+  - {key: trigger_conditions, label: 触发条件, data_type: condition_tree, required_for_executable: true, input: condition_builder}
+  - {key: entry_mode, label: 入场模式, data_type: enum, required_for_executable: true, input: segmented_select, options_ref: enums.entry_mode}
+  - {key: entry_low, label: 入场区间下限, data_type: number, required_when: "entry_mode in [price_range, pullback_zone]", input: number}
+  - {key: entry_high, label: 入场区间上限, data_type: number, required_when: "entry_mode in [price_range, pullback_zone]", input: number}
+  - {key: entry_price, label: 单一入场价, data_type: number, required_when: "entry_mode == single_price", input: number}
+  - {key: reference_level, label: 参考关键位置, data_type: number, required_when: "entry_mode == relative_to_level", input: number}
+  - {key: entry_offset_pct_low, label: 相对位置下限百分比, data_type: number, required_when: "entry_mode == relative_to_level", input: number}
+  - {key: entry_offset_pct_high, label: 相对位置上限百分比, data_type: number, required_when: "entry_mode == relative_to_level", input: number}
+  - {key: stop_conditions, label: 止损或风险退出, data_type: condition_tree, required_for_executable: true, input: stop_builder}
+  - {key: stop_price, label: 固定止损价, data_type: number, required: false, input: number}
+  - {key: stop_pct, label: 固定止损比例, data_type: number, required: false, input: percent}
+  - {key: stop_atr_multiple, label: ATR 止损倍数, data_type: number, required: false, input: number}
+  - {key: time_stop_trading_days, label: 时间止损交易日数, data_type: integer, required: false, input: integer}
+  - {key: cancellation_conditions, label: 取消条件, data_type: condition_tree, required_for_executable: true, input: cancellation_builder}
+  - {key: target_1, label: 第一目标, data_type: number, required: false, input: number}
+  - {key: target_2, label: 第二目标, data_type: number, required: false, input: number_with_disposition}
+  - {key: valid_from, label: 生效时间, data_type: datetime, required: true, input: datetime}
+  - {key: validity_mode, label: 有效期模式, data_type: enum, required_for_executable: true, input: select, options_ref: enums.validity_mode}
+  - {key: validity_trading_days, label: 有效交易日数, data_type: integer, required_when: "validity_mode == trading_days", input: integer}
+  - {key: valid_until, label: 截止时间, data_type: datetime, required_when: "validity_mode == fixed_date", input: datetime}
+  - {key: validity_event, label: 截止事件, data_type: string_or_link, required_when: "validity_mode == until_event", input: event_picker_or_text}
+  - {key: risk_control_mode, label: 风险控制模式, data_type: enum, required_for_executable: true, input: select, options_ref: enums.risk_control_mode}
+  - {key: risk_budget_pct, label: 账户风险比例, data_type: number, required: false, input: percent}
+  - {key: risk_budget_amount, label: 固定风险金额, data_type: number, required: false, input: currency}
+  - {key: position_cap_pct, label: 最大仓位比例, data_type: number, required: false, input: percent}
+  - {key: position_size, label: 计划数量或仓位, data_type: number, required: false, input: calculated_or_number}
+  - {key: planned_r_multiple, label: 计划盈亏比 R, data_type: number, required: false, input: calculated_readonly}
+  - {key: expected_holding_period, label: 预计持有周期, data_type: string, required: false, input: select_or_text_with_disposition}
+  - {key: expected_volatility, label: 预期波动, data_type: number, required: false, input: number_with_disposition}
+  - {key: expected_mfe, label: 预期最大有利波动, data_type: number, required: false, input: percent_with_disposition}
+  - {key: expected_mae, label: 预期最大不利波动, data_type: number, required: false, input: percent_with_disposition}
+  - {key: benchmark, label: 评估基准, data_type: obsidian_link, required: false, input: benchmark_picker_with_disposition}
+  - {key: evaluation_policy, label: 评估策略, data_type: string, required: false, input: select_with_disposition}
+  - {key: evaluation_horizons, label: 评估周期, data_type: list_string, required: false, input: multi_select_with_disposition, default: [1d, 5d, 20d, 60d]}
+  - {key: evaluation_status, label: 评估状态, data_type: enum, required: false, input: readonly, options: [not_scheduled, scheduled, partially_evaluated, completed]}
+  - {key: next_evaluation_at, label: 下次评估时间, data_type: datetime, required: false, input: datetime_or_calculated}
+  - {key: deferred_fields, label: 稍后补充字段, data_type: list_string, required: false, input: managed_readonly}
+  - {key: waived_fields, label: 主动不填字段, data_type: list_string, required: false, input: managed_readonly}
+  - {key: not_applicable_fields, label: 不适用字段, data_type: list_string, required: false, input: managed_readonly}
+  - {key: next_completion_at, label: 下次补全时间, data_type: datetime, required: false, input: datetime}
+  - {key: ai_generated, label: 是否由 AI 生成草稿, data_type: boolean, required: true, default: false, input: readonly}
+  - {key: review_status, label: 审核状态, data_type: enum, required: true, default: unreviewed, input: select, options_ref: enums.review_status}
+  - {key: reviewed_at, label: 审核时间, data_type: datetime, required_when: review_status != unreviewed, input: datetime}

@@ -1,0 +1,59 @@
+{
+  "data": {
+    "items": [
+      {
+        "message_id": "om_demo_001",
+        "chat_id": "oc_demo_stock_research",
+        "create_time": "2026-07-27T09:05:00+08:00",
+        "msg_type": "text",
+        "sender": {
+          "id": "ou_zhang",
+          "name": "张三"
+        },
+        "body": {
+          "content": "{\"text\": \"600519 贵州茅台日线维持买入，中期看多。食品饮料和白酒景气度修复，利润率改善是主要驱动；技术面 MA10、MA20、MA60 逐步转为多头，风险是跌破前低后观点失效。\"}"
+        }
+      },
+      {
+        "message_id": "om_demo_002",
+        "chat_id": "oc_demo_stock_research",
+        "create_time": "2026-07-27T09:08:00+08:00",
+        "msg_type": "image",
+        "sender": {
+          "id": "ou_zhang",
+          "name": "张三"
+        },
+        "body": {
+          "content": "{\"image_key\": \"chart_600519\"}"
+        },
+        "parent_id": "om_demo_001"
+      },
+      {
+        "message_id": "om_demo_003",
+        "chat_id": "oc_demo_stock_research",
+        "create_time": "2026-07-27T09:35:00+08:00",
+        "msg_type": "text",
+        "sender": {
+          "id": "ou_li",
+          "name": "李四"
+        },
+        "body": {
+          "content": "{\"text\": \"贵州茅台 600519 周线仍偏多，但短线中性，估值修复需要成交量确认。白酒板块相对强度回升，若日线跌破 20 日均线则需降低预期。\"}"
+        }
+      },
+      {
+        "message_id": "om_demo_004",
+        "chat_id": "oc_demo_stock_research",
+        "create_time": "2026-07-27T10:10:00+08:00",
+        "msg_type": "text",
+        "sender": {
+          "id": "ou_zhang",
+          "name": "张三"
+        },
+        "body": {
+          "content": "{\"text\": \"A股大盘短期震荡偏多，成交额温和回升。消费复苏和高股息仍是值得跟踪的主题，但如果市场广度快速走弱则应降低仓位。\"}"
+        }
+      }
+    ]
+  }
+}

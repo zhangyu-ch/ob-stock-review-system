@@ -1,0 +1,27 @@
+form_id: history-backfill-v1
+label: 历史补录
+layout: session
+session_fields:
+  - target_review_date
+  - default_as_of
+  - default_decision_at
+  - source_conversation
+  - notes
+
+allowed_record_types:
+  - analysis.record
+  - market.snapshot
+  - sector.snapshot
+  - stock.tracking
+  - trade.plan.snapshot
+
+entry_behavior:
+  review_date_default: target_review_date
+  created_at: actual_current_time
+  preserve_decision_at: true
+  special_backfill_tag: false
+
+session_finish:
+  command: finish_backfill_session
+  summary_policy_ref: config/summary-regeneration-v1.yaml
+  regenerate_once_per_session: true

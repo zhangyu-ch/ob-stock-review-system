@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "signal-snapshot.schema.json",
+  "title": "技术信号快照",
+  "type": "object",
+  "required": [
+    "type",
+    "uid",
+    "subject",
+    "as_of",
+    "review_date",
+    "timeframe",
+    "bar_status",
+    "macd_histogram_value",
+    "macd_histogram_sign",
+    "macd_histogram_momentum",
+    "macd_fast_zero_position",
+    "ma10",
+    "ma20",
+    "ma60",
+    "ma10_slope",
+    "ma20_slope",
+    "ma60_slope",
+    "ma_alignment",
+    "price_vs_ma10",
+    "price_vs_ma20",
+    "price_vs_ma60",
+    "kdj_k",
+    "kdj_d",
+    "kdj_j",
+    "kdj_cross",
+    "kdj_zone",
+    "rsi14_value",
+    "rsi14_zone",
+    "rsi14_trend",
+    "timeframe_score",
+    "timeframe_bias",
+    "rule_set_version",
+    "data_source",
+    "source_data_hash",
+    "calculated_at"
+  ],
+  "properties": {
+    "type": {
+      "const": "signal.snapshot"
+    },
+    "uid": {
+      "$ref": "common-defs.schema.json#/$defs/uid"
+    },
+    "subject": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "as_of": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "review_date": {
+      "$ref": "common-defs.schema.json#/$defs/date"
+    },
+    "timeframe": {
+      "enum": [
+        "one_hour",
+        "one_day",
+        "one_week"
+      ]
+    },
+    "bar_status": {
+      "const": "completed"
+    },
+    "macd_histogram_value": {
+      "type": "number"
+    },
+    "macd_histogram_sign": {
+      "enum": [
+        "positive",
+        "negative",
+        "zero"
+      ]
+    },
+    "macd_histogram_momentum": {
+      "enum": [
+        "expanding",
+        "contracting",
+        "unchanged"
+      ]
+    },
+    "macd_fast_zero_position": {
+      "enum": [
+        "above",
+        "below",
+        "cross_up",
+        "cross_down",
+        "near_zero"
+      ]
+    },
+    "ma10": {
+      "type": "number"
+    },
+    "ma20": {
+      "type": "number"
+    },
+    "ma60": {
+      "type": "number"
+    },
+    "ma10_slope": {
+      "enum": [
+        "rising",
+        "flat",
+        "falling"
+      ]
+    },
+    "ma20_slope": {
+      "enum": [
+        "rising",
+        "flat",
+        "falling"
+      ]
+    },
+    "ma60_slope": {
+      "enum": [
+        "rising",
+        "flat",
+        "falling"
+      ]
+    },
+    "ma_alignment": {
+      "enum": [
+        "bullish",
+        "bearish",
+        "mixed"
+      ]
+    },
+    "price_vs_ma10": {
+      "enum": [
+        "above",
+        "below",
+        "near"
+      ]
+    },
+    "price_vs_ma20": {
+      "enum": [
+        "above",
+        "below",
+        "near"
+      ]
+    },
+    "price_vs_ma60": {
+      "enum": [
+        "above",
+        "below",
+        "near"
+      ]
+    },
+    "ma_cross_events": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ma10_cross_ma20_up",
+          "ma10_cross_ma20_down",
+          "ma10_cross_ma60_up",
+          "ma10_cross_ma60_down",
+          "ma20_cross_ma60_up",
+          "ma20_cross_ma60_down"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "kdj_k": {
+      "type": "number"
+    },
+    "kdj_d": {
+      "type": "number"
+    },
+    "kdj_j": {
+      "type": "number"
+    },
+    "kdj_cross": {
+      "enum": [
+        "golden",
+        "death",
+        "none"
+      ]
+    },
+    "kdj_zone": {
+      "enum": [
+        "overbought",
+        "neutral",
+        "oversold"
+      ]
+    },
+    "kdj_bars_since_cross": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rsi14_value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "rsi14_zone": {
+      "enum": [
+        "oversold",
+        "weak",
+        "bullish",
+        "overbought"
+      ]
+    },
+    "rsi14_trend": {
+      "enum": [
+        "rising",
+        "flat",
+        "falling"
+      ]
+    },
+    "timeframe_score": {
+      "type": "integer",
+      "minimum": -8,
+      "maximum": 8
+    },
+    "timeframe_bias": {
+      "enum": [
+        "bullish",
+        "neutral",
+        "bearish"
+      ]
+    },
+    "triggered_bullish": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "triggered_bearish": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "rsi_chart_path": {
+      "type": "string"
+    },
+    "rule_set_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_data_hash": {
+      "type": "string",
+      "minLength": 8
+    },
+    "calculated_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    }
+  },
+  "additionalProperties": false
+}

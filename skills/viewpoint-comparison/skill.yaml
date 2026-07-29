@@ -1,0 +1,8 @@
+name: viewpoint-comparison
+version: "1.0.0"
+description: 逐分析师比较我的观点与其历史观点。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: repository models and contracts/schemas
+output_contract: pydantic structured output
+feedback_log: data/audit/human-feedback.jsonl

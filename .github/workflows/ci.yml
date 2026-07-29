@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: services/stock-review-service/pyproject.toml
+      - name: Install service and test dependencies
+        run: python -m pip install -e './services/stock-review-service[dev]'
+      - name: Compile Python sources
+        run: python -m compileall -q services/stock-review-service/src scripts
+      - name: Run service tests
+        run: pytest -q services/stock-review-service/tests
+      - name: Build demonstration Vault
+        run: python scripts/create_demo.py
+      - name: Validate demonstration Vault
+        run: |
+          stock-review validate-vault example-vault
+          python scripts/validate_example_vault.py
+
+  obsidian-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Node dependencies
+        run: npm install
+      - name: Typecheck plugin
+        run: npm run typecheck --workspace apps/obsidian-plugin
+      - name: Test plugin validation logic
+        run: npm run test --workspace apps/obsidian-plugin
+      - name: Build and package plugin
+        run: npm run package --workspace apps/obsidian-plugin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ob-stock-review-plugin
+          path: apps/obsidian-plugin/release/ob-stock-review

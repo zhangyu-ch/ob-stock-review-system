@@ -1,0 +1,8 @@
+name: viewpoint-reviewer
+version: "1.0.0"
+description: 对观点候选进行独立 AI 审核并输出问题清单。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: repository models and contracts/schemas
+output_contract: pydantic structured output
+feedback_log: data/audit/human-feedback.jsonl

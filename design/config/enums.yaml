@@ -1,0 +1,211 @@
+version: "1.0.0"
+enums:
+  review_status:
+    unreviewed: 未审核
+    ai_reviewed: AI 已审核
+    human_approved: 人工原样通过
+    human_corrected: 人工修改后通过
+    human_rejected: 人工拒绝
+
+  author_role:
+    analyst: 分析师
+    self: 我
+    company: 公司
+    media: 媒体
+    expert: 专家
+    unknown: 未知
+
+  scope:
+    market: 大盘或市场
+    sector: 板块
+    stock: 个股
+    macro: 宏观
+    cross_asset: 跨资产
+
+  stance:
+    bullish: 看多
+    neutral: 中性
+    bearish: 看空
+    mixed: 混合
+    unclear: 不明确
+
+  horizon_bucket:
+    intraday: 日内
+    one_to_five_days: 1 至 5 个交易日
+    one_to_four_weeks: 1 至 4 周
+    one_to_three_months: 1 至 3 个月
+    three_to_twelve_months: 3 至 12 个月
+    long_term: 长期
+    unclear: 不明确
+
+  change_type:
+    new: 新观点
+    reiterated: 重申
+    supplemented: 补充
+    correction: 修正
+    upgraded: 上调
+    downgraded: 下调
+    reversed: 方向反转
+    withdrawn: 撤回
+    unclear: 不明确
+
+  agreement_level:
+    agree: 一致
+    partial: 部分一致
+    disagree: 分歧
+    independent: 独立观点
+    unclear: 不明确
+
+  classification_type:
+    sw_l1: 申万一级行业
+    sw_l2: 申万二级行业
+    custom_theme: 自定义主题板块
+    concept: 概念
+
+  classification_status:
+    active: 有效
+    deprecated: 已废弃
+    merged: 已合并
+
+  classification_candidate_action:
+    create: 创建新实体
+    merge: 合并至已有实体
+    alias: 作为已有实体别名
+    reject: 拒绝
+
+  timeframe:
+    one_hour: 小时线
+    one_day: 日线
+    one_week: 周线
+
+  timeframe_bias:
+    bullish: 看多
+    neutral: 中性
+    bearish: 看空
+
+  resonance:
+    bullish: 看多共振
+    bearish: 看空共振
+    non_resonant: 非共振
+
+  tracking_status:
+    active: 正在跟踪
+    removed: 已手工删除
+
+  tracking_source:
+    manual: 手工加入
+    analyst_threshold: 两名以上分析师历史提及
+    analyst_remention: 删除后分析师再次提及
+
+  trade_direction:
+    long: 做多
+    short: 做空
+
+  plan_status:
+    idea: 交易想法
+    draft: 草稿
+    incomplete: 待补全
+    planned: 已形成计划
+    executable: 可执行
+    triggered: 已触发
+    cancelled: 已取消
+    expired: 已过期
+    completed: 已完成
+
+  completion_status:
+    incomplete: 不完整
+    minimum_complete: 最低字段完整
+    complete: 完整
+
+  holding_style:
+    intraday: 日内
+    short_term: 短线
+    swing: 波段
+    medium_term: 中期
+    long_term: 长期
+
+  strategy_family:
+    trend_following: 趋势跟随
+    mean_reversion: 均值回归
+    breakout: 突破
+    event_driven: 事件驱动
+    sector_rotation: 板块轮动
+    relative_strength: 相对强弱
+    fundamental_repricing: 基本面重估
+    custom: 自定义
+
+  execution_model:
+    single_entry: 一次入场
+    staged_entry: 分批入场
+    limit_order: 限价
+    market_after_trigger: 触发后市价
+    vwap: VWAP
+    custom: 自定义
+
+  risk_model:
+    fixed_price: 固定价格止损
+    fixed_percentage: 固定比例止损
+    atr: ATR 止损
+    technical_invalidation: 技术结构失效
+    thesis_invalidation: 观点失效
+    time_stop: 时间止损
+    combined: 组合风险模型
+    custom: 自定义
+
+  exit_model:
+    fixed_target: 固定目标价
+    staged_targets: 分批目标
+    trailing_stop: 移动止损
+    technical_exit: 技术条件退出
+    time_exit: 时间退出
+    thesis_exit: 观点失效退出
+    custom: 自定义
+
+  entry_mode:
+    price_range: 价格区间
+    single_price: 单一价格
+    market_after_trigger: 条件触发后市价
+    relative_to_level: 相对关键位置
+    pullback_zone: 回踩区间
+
+  validity_mode:
+    trading_days: N 个交易日
+    fixed_date: 指定截止日期
+    until_event: 直到指定事件
+    manual: 手工结束
+
+  risk_control_mode:
+    account_risk_pct: 账户风险比例
+    fixed_amount: 固定风险金额
+    position_cap_pct: 最大仓位比例
+    risk_pct_and_position_cap: 风险比例加仓位上限
+
+  field_disposition:
+    deferred: 稍后补充
+    waived: 主动不填
+    not_applicable: 不适用
+
+  ai_synthesis_status:
+    not_generated: 未生成
+    generating: 生成中
+    draft: AI 草稿
+    approved: 已人工批准
+    stale: 底层数据已变化
+    failed: 生成失败
+
+  comparison_depth:
+    brief: 简洁
+    standard: 标准
+    deep: 深度
+
+  evaluation_target_type:
+    viewpoint: 观点
+    trade_plan: 交易计划
+    trade_execution: 交易执行
+    signal_rule: 信号规则
+
+  evaluation_verdict:
+    validated: 已验证
+    partially_validated: 部分验证
+    invalidated: 已证伪
+    unresolved: 尚未解决

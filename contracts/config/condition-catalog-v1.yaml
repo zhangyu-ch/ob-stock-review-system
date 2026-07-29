@@ -1,0 +1,198 @@
+version: condition-catalog-v1
+operators:
+  equals: 等于
+  not_equals: 不等于
+  greater_than: 大于
+  greater_or_equal: 大于等于
+  less_than: 小于
+  less_or_equal: 小于等于
+  crosses_above: 上穿
+  crosses_below: 下穿
+  in_last_n_bars: 最近 N 根 K 线内发生
+  enters: 进入
+  exits: 离开
+  becomes: 转为
+  remains: 维持
+
+categories:
+  price_level:
+    label: 价格与关键位置
+    conditions:
+      price_breaks_above:
+        label: 向上突破指定价格
+        value_type: number
+      price_breaks_below:
+        label: 向下跌破指定价格
+        value_type: number
+      pullback_holds_level:
+        label: 回踩指定价格后企稳
+        value_type: number
+      rebound_rejected_at_level:
+        label: 反抽指定价格后承压
+        value_type: number
+      breaks_previous_high:
+        label: 突破前高
+        value_type: lookback_or_reference
+      breaks_previous_low:
+        label: 跌破前低
+        value_type: lookback_or_reference
+      breaks_range_high:
+        label: 突破区间上沿
+        value_type: number
+      breaks_range_low:
+        label: 跌破区间下沿
+        value_type: number
+
+  macd:
+    label: MACD
+    conditions:
+      histogram_sign:
+        label: 红绿柱
+        values:
+          positive: 红柱
+          negative: 绿柱
+      histogram_momentum:
+        label: 柱体变化
+        values:
+          expanding: 扩大
+          contracting: 缩小
+          unchanged: 基本不变
+      dif_zero_position:
+        label: DIF 零轴位置
+        values:
+          above: 零轴上
+          below: 零轴下
+          cross_up: 上穿零轴
+          cross_down: 下穿零轴
+
+  moving_average:
+    label: 均线
+    conditions:
+      ma_alignment:
+        label: MA10/20/60 排列
+        values:
+          bullish: 多头排列
+          bearish: 空头排列
+          mixed: 混合排列
+      price_vs_ma10:
+        label: 价格相对 MA10
+        values: [above, below, near]
+      price_vs_ma20:
+        label: 价格相对 MA20
+        values: [above, below, near]
+      price_vs_ma60:
+        label: 价格相对 MA60
+        values: [above, below, near]
+      ma_cross:
+        label: 均线交叉
+        values:
+          ma10_cross_ma20_up: MA10 上穿 MA20
+          ma10_cross_ma20_down: MA10 下穿 MA20
+          ma10_cross_ma60_up: MA10 上穿 MA60
+          ma10_cross_ma60_down: MA10 下穿 MA60
+          ma20_cross_ma60_up: MA20 上穿 MA60
+          ma20_cross_ma60_down: MA20 下穿 MA60
+      ma_slope_count:
+        label: 同向均线数量
+        values:
+          at_least_two_rising: 至少两条均线上升
+          at_least_two_falling: 至少两条均线下降
+
+  kdj:
+    label: KDJ
+    conditions:
+      kdj_cross:
+        label: KDJ 交叉
+        values:
+          golden: 金叉
+          death: 死叉
+          none: 无交叉
+      kdj_zone:
+        label: KDJ 区域
+        values:
+          overbought: 超买区
+          neutral: 中性区
+          oversold: 超卖区
+      recent_cross:
+        label: 最近 N 根 K 线内交叉
+        value_type: integer
+
+  rsi:
+    label: RSI14
+    conditions:
+      rsi_value:
+        label: RSI 数值
+        value_type: number
+      rsi_zone:
+        label: RSI 区域
+        values:
+          oversold: 超卖
+          weak: 弱势
+          bullish: 强势
+          overbought: 超买
+      rsi_trend:
+        label: RSI 方向
+        values:
+          rising: 上升
+          falling: 下降
+          flat: 走平
+      rsi_cross_level:
+        label: RSI 穿越水平
+        values:
+          cross_30_up: 上穿 30
+          cross_30_down: 下穿 30
+          cross_50_up: 上穿 50
+          cross_50_down: 下穿 50
+          cross_70_up: 上穿 70
+          cross_70_down: 下穿 70
+
+  multi_timeframe:
+    label: 多周期
+    conditions:
+      resonance:
+        label: 多周期共振
+        values:
+          bullish: 看多共振
+          bearish: 看空共振
+          non_resonant: 非共振
+      exact_timeframe_combination:
+        label: 指定周期共振
+        values:
+          one_hour_and_one_day_bullish: 小时线与日线看多共振
+          one_day_and_one_week_bullish: 日线与周线看多共振
+          all_three_bullish: 三周期看多共振
+          one_hour_and_one_day_bearish: 小时线与日线看空共振
+          one_day_and_one_week_bearish: 日线与周线看空共振
+          all_three_bearish: 三周期看空共振
+
+  context:
+    label: 大盘与板块环境
+    conditions:
+      market_bias:
+        label: 大盘状态
+        values: [bullish, neutral, bearish]
+      sector_bias:
+        label: 板块状态
+        values: [bullish, neutral, bearish]
+      sector_relative_strength:
+        label: 板块相对强度
+        values: [strengthening, weakening, unchanged]
+      sector_resonance:
+        label: 板块多周期共振
+        values: [bullish, bearish, non_resonant]
+
+  viewpoint_event:
+    label: 观点与事件
+    conditions:
+      analyst_change:
+        label: 分析师观点变化
+        values: [new, reiterated, supplemented, correction, upgraded, downgraded, reversed, withdrawn]
+      self_analysis_completed:
+        label: 我的观点已完成确认
+        value_type: boolean
+      named_event:
+        label: 指定事件发生
+        value_type: text_or_event_entity
+      custom:
+        label: 自定义条件
+        value_type: structured_custom

@@ -1,0 +1,10 @@
+{
+  "id": "ob-stock-review",
+  "name": "OB Stock Review",
+  "version": "0.1.1",
+  "minAppVersion": "1.5.0",
+  "description": "每日股票复盘、分析师观点审核与对照、多周期信号和结构化交易计划。",
+  "author": "zhangyu-ch",
+  "authorUrl": "https://github.com/zhangyu-ch",
+  "isDesktopOnly": true
+}

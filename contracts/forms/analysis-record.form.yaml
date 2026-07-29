@@ -1,0 +1,88 @@
+form_id: analysis-record-v1
+object_type: analysis.record
+label: 创建或审核观点
+layout: wizard
+steps:
+  - id: identity
+    label: 观点身份
+    fields:
+      - author_role
+      - primary_author
+      - authors
+      - institution
+      - scope
+      - subject
+      - classifications
+    behavior:
+      institution_visible_when: author_role == analyst
+      classifications_allow_candidate_creation: true
+
+  - id: source_time
+    label: 来源与时间
+    fields:
+      - source_item
+      - source_evidence
+      - published_at
+      - decision_at
+      - as_of
+      - review_date
+    behavior:
+      analyst_source_fields_required_when: author_role == analyst
+      review_date_default: today
+      decision_at_help: 观点真正形成的时间；补录时不得用录入时间替代。
+
+  - id: viewpoint
+    label: 观点内容
+    fields:
+      - stance
+      - horizon_bucket
+      - primary_timeframe
+      - timeframes
+      - confidence
+      - headline
+      - analysis_domains
+      - technical_lenses
+      - valid_from
+      - valid_until
+    body_sections:
+      - one_sentence_conclusion
+      - core_claims
+      - evidence_chain
+      - technical_analysis
+      - catalysts
+      - risks
+      - invalidation_conditions
+      - follow_up_questions
+
+  - id: revision
+    label: 观点关系
+    fields:
+      - change_type
+      - supersedes
+    behavior:
+      supersedes_visible_when: change_type != new
+      chain_fields_managed_automatically:
+        - viewpoint_chain_id
+        - superseded_by
+        - latest_viewpoint
+        - is_current
+
+  - id: evaluation_review
+    label: 评估与审核
+    fields:
+      - benchmark
+      - evaluation_policy
+      - evaluation_horizons
+      - review_status
+      - reviewed_at
+    defaults:
+      evaluation_horizons: [1d, 5d, 20d, 60d]
+
+commands:
+  - create_new_viewpoint
+  - create_revision_from_current
+  - create_supplement_from_current
+  - create_reversal_from_current
+  - approve
+  - correct_and_approve
+  - reject

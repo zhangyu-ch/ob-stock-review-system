@@ -1,0 +1,231 @@
+object_type: analysis.record
+version: "1.0.0"
+description: 分析师或我的一个原子观点记录。
+atomicity: one_author_source_subject_primary_horizon_primary_conclusion
+fields:
+  - key: type
+    label: 对象类型
+    data_type: enum
+    fixed_value: analysis.record
+    required: true
+    input: hidden
+  - key: uid
+    label: 稳定 ID
+    data_type: string
+    required: true
+    input: generated_readonly
+  - key: viewpoint_chain_id
+    label: 观点链 ID
+    data_type: string
+    required: true
+    input: generated_or_inherited
+  - key: author_role
+    label: 观点归属
+    data_type: enum
+    required: true
+    input: segmented_select
+    options_ref: enums.author_role
+    allowed_v1: [analyst, self]
+  - key: primary_author
+    label: 主作者
+    data_type: obsidian_link
+    required: true
+    input: analyst_or_self_picker
+  - key: authors
+    label: 全部作者
+    data_type: list_link
+    required: true
+    input: analyst_or_self_multi_picker
+  - key: institution
+    label: 观点发表时所属机构
+    data_type: obsidian_link
+    required_when: author_role == analyst
+    input: institution_picker
+  - key: scope
+    label: 分析对象类型
+    data_type: enum
+    required: true
+    input: segmented_select
+    options_ref: enums.scope
+    allowed_v1: [market, sector, stock]
+  - key: subject
+    label: 主要分析对象
+    data_type: obsidian_link
+    required: true
+    input: entity_picker
+  - key: classifications
+    label: 行业、主题与概念
+    data_type: list_link
+    required: false
+    input: classification_multi_picker_with_candidate_creation
+  - key: source_item
+    label: 原始来源单元
+    data_type: obsidian_link
+    required_when: author_role == analyst
+    input: source_item_picker
+  - key: source_evidence
+    label: 原始证据消息或图片
+    data_type: list_link
+    required_when: author_role == analyst
+    input: message_anchor_multi_picker
+  - key: published_at
+    label: 来源发布时间
+    data_type: datetime
+    required_when: author_role == analyst
+    input: datetime
+  - key: decision_at
+    label: 观点真正形成时间
+    data_type: datetime
+    required: true
+    input: datetime
+    note: 后验评估的时间起点；补录时尤其重要。
+  - key: as_of
+    label: 观点描述的市场时点
+    data_type: datetime
+    required: true
+    input: datetime
+  - key: ingested_at
+    label: 导入时间
+    data_type: datetime
+    required_when: author_role == analyst
+    input: readonly
+  - key: review_date
+    label: 进入每日复盘的日期
+    data_type: date
+    required: true
+    input: date
+  - key: stance
+    label: 观点方向
+    data_type: enum
+    required: true
+    input: segmented_select
+    options_ref: enums.stance
+  - key: horizon_bucket
+    label: 主要观点周期
+    data_type: enum
+    required: true
+    input: select
+    options_ref: enums.horizon_bucket
+  - key: primary_timeframe
+    label: 主要技术周期
+    data_type: enum
+    required: false
+    input: select
+    options_ref: enums.timeframe
+  - key: timeframes
+    label: 涉及技术周期
+    data_type: list_enum
+    required: false
+    input: multi_select
+    options_ref: enums.timeframe
+  - key: change_type
+    label: 与旧观点的关系
+    data_type: enum
+    required: true
+    default: new
+    input: select
+    options_ref: enums.change_type
+  - key: supersedes
+    label: 直接修正的旧观点
+    data_type: obsidian_link
+    required_when: change_type != new
+    input: analysis_picker
+  - key: superseded_by
+    label: 直接后续观点
+    data_type: obsidian_link
+    required: false
+    input: managed_readonly
+  - key: latest_viewpoint
+    label: 当前最新观点
+    data_type: obsidian_link
+    required: true
+    input: managed_readonly
+  - key: is_current
+    label: 是否为当前观点
+    data_type: boolean
+    required: true
+    default: true
+    input: managed_readonly
+  - key: confidence
+    label: 置信度
+    data_type: integer
+    required: false
+    input: slider
+    validation: 1_to_5
+  - key: headline
+    label: 一句话结论
+    data_type: string
+    required: true
+    input: text
+  - key: analysis_domains
+    label: 分析维度
+    data_type: list_enum
+    required: false
+    input: multi_select
+    options:
+      - fundamental
+      - earnings
+      - valuation
+      - industry
+      - macro
+      - policy
+      - technical
+      - flow
+      - sentiment
+      - catalyst
+      - risk
+      - event
+  - key: technical_lenses
+    label: 技术分析视角
+    data_type: list_enum
+    required: false
+    input: multi_select
+    options:
+      - trend_structure
+      - price_action
+      - volume_price
+      - momentum
+      - volatility
+      - relative_strength
+      - breadth
+      - cycle_pattern
+      - order_flow
+      - positioning
+  - key: valid_from
+    label: 开始有效时间
+    data_type: datetime
+    required: false
+    input: datetime
+  - key: valid_until
+    label: 预期失效或复核时间
+    data_type: datetime
+    required: false
+    input: datetime
+  - key: benchmark
+    label: 评估基准
+    data_type: obsidian_link
+    required: false
+    input: benchmark_picker
+  - key: evaluation_policy
+    label: 评估策略
+    data_type: string
+    required: false
+    input: select_or_text
+  - key: evaluation_horizons
+    label: 评估周期
+    data_type: list_string
+    required: false
+    input: multi_select
+    default: [1d, 5d, 20d, 60d]
+  - key: review_status
+    label: 审核状态
+    data_type: enum
+    required: true
+    default: unreviewed
+    input: select
+    options_ref: enums.review_status
+  - key: reviewed_at
+    label: 审核时间
+    data_type: datetime
+    required_when: review_status != unreviewed
+    input: datetime

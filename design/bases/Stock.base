@@ -1,0 +1,64 @@
+# 嵌入股票实体页面时，this.file 表示当前股票。
+filters:
+  and:
+    - 'is_template != true'
+    - 'file.inFolder("0-交易复盘")'
+views:
+  - type: table
+    name: 当前有效观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'subject == this.file'
+        - 'is_current == true'
+    order: [author_role, primary_author, stance, horizon_bucket, decision_at, file.name]
+
+  - type: table
+    name: 历史分析师观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "analyst"'
+        - 'subject == this.file'
+    order: [decision_at, primary_author, institution, stance, horizon_bucket, change_type, source_item, file.name]
+
+  - type: table
+    name: 我的历史观点
+    filters:
+      and:
+        - 'type == "analysis.record"'
+        - 'author_role == "self"'
+        - 'subject == this.file'
+    order: [decision_at, stance, horizon_bucket, change_type, supersedes, latest_viewpoint, file.name]
+
+  - type: table
+    name: 每日跟踪
+    filters:
+      and:
+        - 'type == "stock.tracking"'
+        - 'stock == this.file'
+    order: [review_date, timeframe_1h_bias, timeframe_1d_bias, timeframe_1w_bias, multi_timeframe_resonance, next_action, file.name]
+
+  - type: table
+    name: 信号历史
+    filters:
+      and:
+        - 'type == "signal.snapshot"'
+        - 'subject == this.file'
+    order: [as_of, timeframe, timeframe_bias, timeframe_score, rsi14_value, file.name]
+
+  - type: table
+    name: 观点对照
+    filters:
+      and:
+        - 'type == "analysis.comparison"'
+        - 'self_analysis.asFile().properties.subject == this.file'
+    order: [comparison_as_of, analyst, agreement_level, comparison_status, file.name]
+
+  - type: table
+    name: 交易计划
+    filters:
+      and:
+        - 'type == "trade.plan.snapshot"'
+        - 'stock == this.file'
+    order: [review_date, direction, plan_status, completion_status, planned_r_multiple, file.name]

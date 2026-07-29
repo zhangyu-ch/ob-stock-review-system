@@ -1,0 +1,22 @@
+{
+  "analysis.candidate": 3,
+  "analysis.comparison": 2,
+  "analysis.record": 3,
+  "classification.candidate": 1,
+  "classification.entity": 4,
+  "entity.analyst": 3,
+  "entity.institution": 2,
+  "entity.market": 2,
+  "entity.stock": 1,
+  "evaluation.record": 1,
+  "market.snapshot": 1,
+  "review.daily": 1,
+  "sector.snapshot": 1,
+  "signal.snapshot": 3,
+  "source.item": 3,
+  "source.snapshot": 1,
+  "stock.tracking": 1,
+  "trade.case": 1,
+  "trade.plan.snapshot": 1,
+  "untyped": 1
+}

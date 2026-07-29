@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "source_system": "feishu",
+  "conversation_id": "oc_stock_research_001",
+  "conversation_name": "股票研究群",
+  "exported_at": "2026-07-27T10:00:00+08:00",
+  "message_count": 3,
+  "asset_count": 1,
+  "content_hash": "sha256:manifest-example-0001"
+}

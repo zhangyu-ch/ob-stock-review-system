@@ -1,0 +1,173 @@
+design_version: "1.1.0"
+status: frozen_for_v1_implementation
+language:
+  ui: zh-CN
+  storage_keys: en_snake_case
+  enum_values: en_snake_case
+
+vault_layout:
+  managed_root: 0-交易复盘
+  managed_root_fixed: true
+  all_business_files_below_managed_root: true
+  scan_and_write_outside_managed_root: false
+  full_path_wikilinks_required: true
+  bases_require_in_folder_filter: true
+  plugin_runtime_exception: .obsidian/plugins/ob-stock-review
+  automatic_legacy_root_migration: false
+
+system_entry:
+  primary_page: review.daily
+  daily_modules:
+    - today_overview
+    - analyst_viewpoints
+    - market_status
+    - sector_status
+    - stock_tracking
+    - my_trade_plans
+    - pending_and_validation
+    - my_review_conclusion
+
+source_scope:
+  phase_1_source: feishu_chat
+  accepted_content:
+    - text
+    - image
+    - mixed_text_image
+  standard_format:
+    - manifest.json
+    - messages.ndjson
+    - assets_directory
+
+classification:
+  storage: entity_notes
+  filename: display_name
+  english_filename_allowed: true
+  tag_usage: workflow_only
+  types:
+    - sw_l1
+    - sw_l2
+    - custom_theme
+    - concept
+  sw_l2_parent_required: true
+  flat_coexistence_in_analysis: true
+  new_concept_approval: human_each_time
+
+viewpoints:
+  analyst_and_self_separate: true
+  atomicity: one_author_source_subject_primary_horizon_primary_conclusion
+  revision_policy: always_create_new_record
+  chain_fields:
+    - viewpoint_chain_id
+    - supersedes
+    - superseded_by
+    - latest_viewpoint
+    - is_current
+  comparison:
+    granularity: one_self_viewpoint_per_analyst
+    default_depth: brief
+    optional_sections_only_when_material: true
+    prevent_future_information_by_default: true
+
+tracking:
+  enter_if:
+    - manual_add
+    - at_least_two_distinct_analysts_ever_mentioned
+  manual_order_supported: true
+  removal_is_not_permanent: true
+  reactivate_if_new_analyst_mention_after_removed_at: true
+  reactivate_threshold: one_new_mention
+  reactivated_position: append_to_end
+
+signals:
+  timeframes:
+    - 1h
+    - 1d
+    - 1w
+  completed_bars_only: true
+  unfinished_weekly_bar_excluded: true
+  indicators:
+    - macd_12_26_9
+    - ma_10_20_60
+    - kdj_9_3_3
+    - rsi_14_wilder
+  multi_timeframe_resonance:
+    values:
+      - bullish
+      - bearish
+      - non_resonant
+    bullish_rule: at_least_two_bullish_and_no_bearish
+    bearish_rule: at_least_two_bearish_and_no_bullish
+  rsi_chart:
+    daily_review: 1d
+    stock_page:
+      - 1h
+      - 1d
+      - 1w
+    layout: price_upper_rsi_lower
+
+review:
+  formal_note_fields:
+    - review_status
+    - reviewed_at
+  statuses:
+    - unreviewed
+    - ai_reviewed
+    - human_approved
+    - human_corrected
+    - human_rejected
+  detailed_diff_storage: external_audit_log
+  learning_loop: versioned_processing_package_plus_skill_wrapper
+
+trade_plan:
+  model: research_attribution_and_evaluation
+  structured_form_required: true
+  fixed_options_preferred: true
+  relation_fields_use_note_picker: true
+  complex_conditions_use_builder: true
+  advanced_fields_may_be:
+    - deferred
+    - waived
+    - not_applicable
+  executable_minimum_fields:
+    - direction
+    - trigger_conditions
+    - entry_mode_or_zone
+    - stop_or_risk_exit
+    - cancellation_condition
+    - validity
+    - risk_budget_or_position_cap
+    - primary_analysis
+    - human_review
+
+backfill:
+  allowed: true
+  separate_entry_point: true
+  special_tag: false
+  same_record_structure_as_normal_entry: true
+  completion_triggers_summary_refresh_policy: true
+
+summary_regeneration:
+  approved_summary_never_auto_overwritten: true
+  changed_inputs_mark_summary_stale: true
+  generate_revision_draft_for_approved_summary: true
+  human_review_conclusion_never_auto_overwritten: true
+
+future_evaluation:
+  reserve_now: true
+  implementation_required_in_v1: false
+  targets:
+    - viewpoint
+    - trade_plan
+    - trade_execution
+    - signal_rule
+  required_reserved_fields:
+    - decision_at
+    - benchmark
+    - evaluation_policy
+    - evaluation_horizons
+    - rule_set_version
+    - method_version
+    - data_source
+    - source_data_hash
+    - viewpoint_chain_id
+    - origin_analysis

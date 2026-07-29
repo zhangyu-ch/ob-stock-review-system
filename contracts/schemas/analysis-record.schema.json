@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "analysis-record.schema.json",
+  "title": "观点记录",
+  "type": "object",
+  "required": [
+    "type",
+    "uid",
+    "viewpoint_chain_id",
+    "author_role",
+    "primary_author",
+    "authors",
+    "scope",
+    "subject",
+    "decision_at",
+    "as_of",
+    "review_date",
+    "stance",
+    "horizon_bucket",
+    "change_type",
+    "latest_viewpoint",
+    "is_current",
+    "headline",
+    "review_status"
+  ],
+  "properties": {
+    "type": {
+      "const": "analysis.record"
+    },
+    "uid": {
+      "$ref": "common-defs.schema.json#/$defs/uid"
+    },
+    "viewpoint_chain_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "author_role": {
+      "enum": [
+        "analyst",
+        "self"
+      ]
+    },
+    "primary_author": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "authors": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "institution": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "scope": {
+      "enum": [
+        "market",
+        "sector",
+        "stock"
+      ]
+    },
+    "subject": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "classifications": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "source_item": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "source_evidence": {
+      "$ref": "common-defs.schema.json#/$defs/linkArray"
+    },
+    "published_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "decision_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "as_of": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "ingested_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "review_date": {
+      "$ref": "common-defs.schema.json#/$defs/date"
+    },
+    "stance": {
+      "enum": [
+        "bullish",
+        "neutral",
+        "bearish",
+        "mixed",
+        "unclear"
+      ]
+    },
+    "horizon_bucket": {
+      "enum": [
+        "intraday",
+        "one_to_five_days",
+        "one_to_four_weeks",
+        "one_to_three_months",
+        "three_to_twelve_months",
+        "long_term",
+        "unclear"
+      ]
+    },
+    "primary_timeframe": {
+      "enum": [
+        "one_hour",
+        "one_day",
+        "one_week"
+      ]
+    },
+    "timeframes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "one_hour",
+          "one_day",
+          "one_week"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "change_type": {
+      "enum": [
+        "new",
+        "reiterated",
+        "supplemented",
+        "correction",
+        "upgraded",
+        "downgraded",
+        "reversed",
+        "withdrawn",
+        "unclear"
+      ]
+    },
+    "supersedes": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "superseded_by": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "latest_viewpoint": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "is_current": {
+      "type": "boolean"
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_domains": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "fundamental",
+          "earnings",
+          "valuation",
+          "industry",
+          "macro",
+          "policy",
+          "technical",
+          "flow",
+          "sentiment",
+          "catalyst",
+          "risk",
+          "event"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "technical_lenses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "trend_structure",
+          "price_action",
+          "volume_price",
+          "momentum",
+          "volatility",
+          "relative_strength",
+          "breadth",
+          "cycle_pattern",
+          "order_flow",
+          "positioning"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "valid_from": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "valid_until": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    },
+    "benchmark": {
+      "$ref": "common-defs.schema.json#/$defs/obsidianLink"
+    },
+    "evaluation_policy": {
+      "type": "string"
+    },
+    "evaluation_horizons": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "1d",
+          "5d",
+          "20d",
+          "60d"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "review_status": {
+      "$ref": "common-defs.schema.json#/$defs/reviewStatus"
+    },
+    "reviewed_at": {
+      "$ref": "common-defs.schema.json#/$defs/dateTime"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "author_role": {
+            "const": "analyst"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "institution",
+          "source_item",
+          "source_evidence",
+          "published_at",
+          "ingested_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "change_type": {
+            "not": {
+              "const": "new"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "supersedes"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_status": {
+            "not": {
+              "const": "unreviewed"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewed_at"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

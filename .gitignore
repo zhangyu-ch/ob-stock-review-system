@@ -1,0 +1,57 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Node / Obsidian plugin development
+node_modules/
+.npm/
+coverage/
+*.tsbuildinfo
+apps/obsidian-plugin/.esbuild/
+
+# Runtime data: may contain proprietary research and AI audit logs
+data/
+services/stock-review-service/data/
+
+# Vault-local transient state
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache/
+**/.trash/
+
+# Market data and generated temporary exports
+*.parquet
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.bak
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local archives
+*.zip
+*.tar.gz

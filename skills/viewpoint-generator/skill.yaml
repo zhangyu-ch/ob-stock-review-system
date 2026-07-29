@@ -1,0 +1,8 @@
+name: viewpoint-generator
+version: "1.0.0"
+description: 从标准化飞书聊天来源单元中拆分原子化分析观点候选。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: repository models and contracts/schemas
+output_contract: pydantic structured output
+feedback_log: data/audit/human-feedback.jsonl

@@ -1,0 +1,108 @@
+version: technical-signals-v1
+bar_policy:
+  completed_bars_only: true
+  one_hour: latest_completed_60m_bar
+  one_day: latest_completed_trading_day
+  one_week: latest_completed_week
+  partial_weekly_bar_allowed: false
+
+macd:
+  parameters:
+    fast: 12
+    slow: 26
+    signal: 9
+    histogram_multiplier: 2
+  fields:
+    histogram_sign:
+      values: [positive, negative, zero]
+    histogram_momentum:
+      values: [expanding, contracting, unchanged]
+      comparison: absolute_current_histogram_vs_previous
+      epsilon: 0.000001
+    fast_zero_position:
+      source: DIF
+      values: [above, below, cross_up, cross_down, near_zero]
+      near_zero_threshold_atr_ratio: 0.01
+
+moving_averages:
+  periods: [10, 20, 60]
+  method: SMA
+  price_near_threshold_pct: 0.3
+  slope:
+    lookback_bars: 3
+    normalizer: ATR14
+    rising_if_gt: 0.10
+    falling_if_lt: -0.10
+    otherwise: flat
+  alignment:
+    bullish: MA10_gt_MA20_gt_MA60
+    bearish: MA10_lt_MA20_lt_MA60
+    otherwise: mixed
+
+kdj:
+  parameters:
+    period: 9
+    k_smoothing: 3
+    d_smoothing: 3
+  cross_valid_bars: 3
+  zones:
+    overbought_if_k_and_d_gte: 80
+    oversold_if_k_and_d_lte: 20
+    otherwise: neutral
+
+rsi:
+  period: 14
+  method: Wilder
+  trend_lookback_bars: 3
+  rising_if_delta_gt: 3
+  falling_if_delta_lt: -3
+  zones:
+    oversold_lt: 30
+    weak_gte: 30
+    weak_lt: 50
+    bullish_gte: 50
+    bullish_lt: 70
+    overbought_gte: 70
+
+single_timeframe_score:
+  bullish_points:
+    macd_histogram_positive: 1
+    dif_above_zero: 1
+    bullish_ma_alignment: 2
+    at_least_two_ma_rising: 1
+    price_above_all_ma: 1
+    recent_kdj_golden_cross: 1
+    rsi_gte_50_and_rising: 1
+  bearish_points:
+    macd_histogram_negative: -1
+    dif_below_zero: -1
+    bearish_ma_alignment: -2
+    at_least_two_ma_falling: -1
+    price_below_all_ma: -1
+    recent_kdj_death_cross: -1
+    rsi_lt_50_and_falling: -1
+  classification:
+    bullish_if_score_gte: 3
+    bearish_if_score_lte: -3
+    otherwise: neutral
+
+multi_timeframe_resonance:
+  timeframes: [one_hour, one_day, one_week]
+  bullish:
+    minimum_bullish_timeframes: 2
+    maximum_bearish_timeframes: 0
+  bearish:
+    minimum_bearish_timeframes: 2
+    maximum_bullish_timeframes: 0
+  otherwise: non_resonant
+
+rsi_chart:
+  chart_version: rsi-chart-v1
+  layout:
+    upper_panel: close_price_line
+    lower_panel: rsi14_line
+    shared_x_axis: true
+  reference_lines: [30, 50, 70]
+  daily_review_timeframe: one_day
+  stock_page_timeframes: [one_hour, one_day, one_week]
+  output_formats: [svg, png]

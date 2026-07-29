@@ -1,0 +1,8 @@
+name: trade-plan-generator
+version: "1.0.0"
+description: 从我的分析、市场上下文和信号生成方案 D 交易计划草案。
+system_prompt: SKILL.md
+task_prompt: prompt.md
+input_contract: repository models and contracts/schemas
+output_contract: pydantic structured output
+feedback_log: data/audit/human-feedback.jsonl
