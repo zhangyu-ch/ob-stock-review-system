@@ -63,7 +63,7 @@ const transpileCommonJs = (sourceText, filename) => ts.transpileModule(sourceTex
   compilerOptions: {
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.CommonJS,
-    importsNotUsedAsValues: ts.ImportsNotAsValues?.Remove ?? ts.ImportsNotUsedAsValues.Remove
+    importsNotUsedAsValues: ts.ImportsNotUsedAsValues.Remove
   }
 }).outputText;
 const constantsModule = { exports: {} };
