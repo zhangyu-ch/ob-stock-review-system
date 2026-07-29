@@ -6,7 +6,9 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-- Stabilize the repository CI checks for the Python service and Obsidian plugin.
+- Replace the incompatible callable `moment` usage with a typed local date/time formatter.
+- Render suggestion metadata with the supported `createEl("small", ...)` API.
+- Add date/time format regression checks to the plugin validation suite.
 
 ## 0.1.1 - 2026-07-28
 
