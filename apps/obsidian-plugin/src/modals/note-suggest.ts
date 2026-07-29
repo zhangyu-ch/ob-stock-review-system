@@ -22,7 +22,7 @@ export class NoteSuggest extends AbstractInputSuggest<TFile> {
 
   renderSuggestion(file: TFile, el: HTMLElement): void {
     el.createDiv({ text: file.basename });
-    el.createSmall({ text: file.path });
+    el.createEl("small", { text: file.path });
   }
 
   selectSuggestion(file: TFile): void {

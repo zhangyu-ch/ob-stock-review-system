@@ -41,8 +41,10 @@ const utilsFile = new URL("../src/lib/utils.ts", import.meta.url);
 const utilsSource = await readFile(utilsFile, "utf8");
 const utilsJs = ts.transpileModule(utilsSource, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
 const utilsModule = { exports: {} };
-new Function("module", "exports", "require", utilsJs)(utilsModule, utilsModule.exports, () => ({ moment: () => ({ format: () => "2026-07-27" }) }));
-const { resolveSubjectCandidates, linkTarget, linkBasename } = utilsModule.exports;
+new Function("module", "exports", "require", utilsJs)(utilsModule, utilsModule.exports, () => { throw new Error("unexpected require"); });
+const { today, nowIso, resolveSubjectCandidates, linkTarget, linkBasename } = utilsModule.exports;
+assert.match(today(), /^\d{4}-\d{2}-\d{2}$/);
+assert.match(nowIso(), /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
 assert.deepEqual(
   resolveSubjectCandidates([{ display_name: "600519" }, { display_name: "贵州茅台" }], "stock"),
   { filename: "600519-贵州茅台", displayName: "贵州茅台", stockCode: "600519" }

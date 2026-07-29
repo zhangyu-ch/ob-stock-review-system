@@ -1,11 +1,25 @@
-import { moment } from "obsidian";
+function padTwo(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+function formatLocalDate(date: Date): string {
+  return `${date.getFullYear()}-${padTwo(date.getMonth() + 1)}-${padTwo(date.getDate())}`;
+}
+
+function formatTimezoneOffset(date: Date): string {
+  const offsetMinutes = -date.getTimezoneOffset();
+  const sign = offsetMinutes >= 0 ? "+" : "-";
+  const absolute = Math.abs(offsetMinutes);
+  return `${sign}${padTwo(Math.floor(absolute / 60))}:${padTwo(absolute % 60)}`;
+}
 
 export function today(): string {
-  return moment().format("YYYY-MM-DD");
+  return formatLocalDate(new Date());
 }
 
 export function nowIso(): string {
-  return moment().format("YYYY-MM-DDTHH:mm:ssZ");
+  const date = new Date();
+  return `${formatLocalDate(date)}T${padTwo(date.getHours())}:${padTwo(date.getMinutes())}:${padTwo(date.getSeconds())}${formatTimezoneOffset(date)}`;
 }
 
 export function uid(prefix: string): string {
