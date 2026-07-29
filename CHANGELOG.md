@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Stabilize the repository CI checks for the Python service and Obsidian plugin.
+
 ## 0.1.1 - 2026-07-28
 
 ### Changed
