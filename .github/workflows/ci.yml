@@ -46,7 +46,7 @@ jobs:
         run: npm run test --workspace apps/obsidian-plugin
       - name: Build and package plugin
         run: npm run package --workspace apps/obsidian-plugin
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ob-stock-review-plugin
           path: apps/obsidian-plugin/release/ob-stock-review
