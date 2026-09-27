@@ -31,7 +31,7 @@ dev = [
   "mypy>=1.15,<2",
 ]
 yahoo = ["yfinance>=0.2.54,<1"]
-analytics = ["duckdb>=1.2,<2", "pyarrow>=19,<22"]
+analytics = ["duckdb>=1.2,<2", "pyarrow>=19,<26"]
 
 [project.scripts]
 stock-review = "stock_review_service.cli:app"
